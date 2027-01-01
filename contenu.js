@@ -400,6 +400,18 @@ const TEXTE = `
 ? Pour aller de Paris à New York, on prend surtout… | l’avion | le TGV | l’autoroute | Il faut traverser l’océan Atlantique.
 ? Quel transport pollue le moins par voyageur sur un trajet Paris–Lyon ? | le train | l’avion | la voiture avec une personne | Le train électrique émet très peu de CO₂ en France.
 ~ Les lignes de train forment un [réseau]. Une grande gare où les lignes se croisent est un [nœud]. Le [TGV] relie vite les grandes villes. | tramway, quai
+# g-rail | Le réseau ferré
+- Le **réseau ferré** français compte environ **27 000 km** de lignes. Il relie les villes entre elles et avec les pays voisins.
+- Les **LGV**, lignes à grande vitesse, sont réservées aux trains rapides. La première, entre **Paris et Lyon**, date de **1981**.
+- Vu sur une carte, le réseau rapide a la forme d’une **étoile** dont le centre est **Paris**.
+- Les **TER** sont les trains régionaux : ils s’arrêtent dans les villes moyennes et les petites gares.
+- Les trains de **marchandises** font le **fret** : ils transportent des céréales, des voitures, des conteneurs…
+! Sur une carte, regarde la légende : elle dit quel trait montre une ligne rapide.
+? Vu sur une carte, le réseau des TGV ressemble à… | une étoile autour de Paris | un cercle autour de Lyon | une ligne au bord de la mer | Presque toutes les lignes rapides partent de Paris.
+? Quelles villes la première ligne de TGV reliait-elle en 1981 ? | Paris et Lyon | Lille et Nice | Nantes et Brest | C’est la ligne Sud-Est.
+? Un TER est un train… | régional | souterrain | de marchandises | TER : transport express régional.
+? Le fret ferroviaire, c’est le transport… | de marchandises | de voyageurs | d’électricité | Un train de fret remplace des dizaines de camions.
+~ Le réseau rapide forme une [étoile] autour de Paris. Les trains régionaux s’appellent des [TER]. Le transport de marchandises s’appelle le [fret]. | tramways, cercle
 # g-durable | Déplacements et environnement
 - Les voitures et les avions rejettent des **gaz à effet de serre** et polluent l’air.
 - Le **développement durable** cherche à répondre à nos besoins sans abîmer l’avenir de ceux qui viendront après nous.

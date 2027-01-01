@@ -47,7 +47,7 @@ V.matieres = () => {
     <p class="info">Chapitres tirés des programmes officiels de CM2 pour 2026-2027. Fiches rédigées par Claude, non validées par un enseignant.</p></main>`;
 };
 const THCH = { 'm-multiples': 'multiples', 'm-fractions': 'fractions', 'm-decimaux': 'decimaux', 'm-operations': 'mental', 'm-proportion': 'proportion', 'm-algebre': 'suites', 'm-mesures': 'mesures', 'm-durees': 'durees', 'm-angles': 'figures', 'm-figures': 'figures', 'f-present': 'conj', 'f-passe-simple': 'conj', 'f-accords': 'pluriel' };
-const JEUXM = { ma: ['calcul', 'partage', 'posee', 'pizza', 'ligne', 'monnaie'], sc: ['ordre'] }, JEUXCH = { 'm-operations': ['calcul', 'partage', 'posee'], 'm-fractions': ['pizza', 'ligne'], 'm-decimaux': ['ligne', 'monnaie'], 's-cycle': ['ordre'], 's-objets': ['ordre'] };
+const JEUXM = { ma: ['calcul', 'frac', 'equerre', 'partage', 'posee', 'pizza', 'ligne', 'monnaie'], fr: ['compl'], ge: ['rail'], sc: ['ordre'] }, JEUXCH = { 'm-operations': ['calcul', 'partage', 'posee'], 'm-fractions': ['frac', 'pizza', 'ligne'], 'm-angles': ['equerre'], 'm-figures': ['equerre'], 'f-fonctions': ['compl'], 'f-complements': ['compl'], 'g-rail': ['rail'], 'g-villes': ['rail'], 'm-decimaux': ['ligne', 'monnaie'], 's-cycle': ['ordre'], 's-objets': ['ordre'] };
 const IMG = { ma: 'maths', fr: 'ecrit', hi: 'globe', ge: 'globe', sc: 'labo', em: 'emc', an: 'anglais' };
 V.matiere = m => {
   const L = chMat(m), a = actifs(m);

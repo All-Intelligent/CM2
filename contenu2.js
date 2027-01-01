@@ -288,6 +288,14 @@ const TEXTE2 = `
 ? Où prend-on l’avion ? | à l’aéroport | à la gare | au port | C’est l’infrastructure des avions.
 ? Deux routes mènent à la mer : 100 km en 2 h, ou 130 km en 1 h 15. La plus rapide est… | celle de 130 km | celle de 100 km | aucune, c’est pareil | Plus longue en distance, plus courte en temps.
 ~ Routes et rails forment des [réseaux]. Une grande gare est un [nœud]. Pour traverser l’océan vite, on prend l’[avion]. | tramway, pays
+# g-rail
+? Que veut dire LGV ? | ligne à grande vitesse | longue gare de voyageurs | locomotive à gaz verte | Les TGV y roulent à environ 300 km/h.
+? Quelle est la longueur du réseau ferré français ? | environ 27 000 km | environ 270 km | environ 2 700 000 km | Dont un peu plus de 2 700 km de lignes rapides.
+? De Lille à Marseille en TGV, on traverse la France… | du nord au sud | d’est en ouest | du sud au nord | Lille est au nord, Marseille au sud.
+? Quelle ville est au bout de la ligne rapide de l’Est ? | Strasbourg | Bordeaux | Rennes | Elle est tout près de l’Allemagne.
+? Pour aller dans un village, après le TGV, on prend souvent… | un TER ou un car | un autre TGV | un avion de ligne | Le TGV ne s’arrête que dans quelques gares.
+? Où se trouve Bordeaux ? | dans le sud-ouest | dans le nord-est | au centre du pays | Le TGV la relie à Paris en 2 heures environ.
+~ La [première] ligne de TGV reliait Paris à [Lyon]. Les trains rapides roulent sur des [LGV]. | dernière, TER
 # g-durable
 ? Lequel ne consomme pas de carburant ? | la marche | le bus à essence | l’avion | C’est une circulation douce.
 ? Quel geste réduit la pollution ? | aller à l’école à pied | laisser tourner le moteur | prendre la voiture pour 300 m | Pas de moteur, pas de gaz.

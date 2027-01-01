@@ -42,7 +42,7 @@ V.controle = () => {
 /* ---------- Matières et chapitres ---------- */
 V.matieres = () => {
   const n = actifs().length;
-  return hero('', 'Matières', `${n} chapitre${n > 1 ? 's' : ''} sur ${CHS.length} vu${n > 1 ? 's' : ''} en classe.`, 'ecrit') + `<main><div class="g2">${Object.entries(MAT).map(([m, t]) => { const a = actifs(m); return `<button class="tuile ${m}" data-v="matiere" data-x="${m}"><b>${t}</b><span style="width:100%">${jauge(moy(a))}<small>${a.length} sur ${chMat(m).length} vu${a.length > 1 ? 's' : ''}</small></span></button>`; }).join('')}<button class="tuile co" data-v="frise"><b>La frise</b><small>De 1789 à aujourd’hui</small></button><button class="tuile co" data-v="methodes"><b>Méthodes</b><small>${METH.length} fiches pas à pas</small></button><button class="tuile co" data-v="videos"><b>Vidéos</b><small>${nbV} liens gratuits</small></button></div>
+  return hero('', 'Matières', `${n} chapitre${n > 1 ? 's' : ''} sur ${CHS.length} vu${n > 1 ? 's' : ''} en classe.`, 'livres') + `<main><div class="g2">${Object.entries(MAT).map(([m, t]) => { const a = actifs(m); return `<button class="tuile ${m}" data-v="matiere" data-x="${m}"><b>${t}</b><span style="width:100%">${jauge(moy(a))}<small>${a.length} sur ${chMat(m).length} vu${a.length > 1 ? 's' : ''}</small></span></button>`; }).join('')}<button class="tuile co" data-v="frise"><b>La frise</b><small>De 1789 à aujourd’hui</small></button><button class="tuile co" data-v="methodes"><b>Méthodes</b><small>${METH.length} fiches pas à pas</small></button><button class="tuile co" data-v="videos"><b>Vidéos</b><small>${nbV} liens gratuits</small></button></div>
     <p class="info">Au départ, tous les chapitres sont cochés. Ouvre une matière et décoche ceux que tu n’as pas encore vus : ils ne seront plus dans les quiz ni dans les jeux.</p>
     <p class="info">Chapitres tirés des programmes officiels de CM2 pour 2026-2027. Fiches rédigées par Claude, non validées par un enseignant.</p></main>`;
 };
@@ -86,7 +86,7 @@ function bilanCollege(r) {
 /* ---------- Jeux ---------- */
 const JEUX = [['trous', 'Textes à trous', 'Compléter la leçon', 'fr'], ['piece', 'Pièce manquante', 'Sciences, géo, histoire', 'sc'], ['puzzle', 'Puzzle', 'Recomposer un schéma', 'ma'], ['frise', 'La frise', 'Ranger les dates', 'hi'], ['legende', 'Légendes', 'Nommer chaque partie', 'ge'], ['dessin', 'Dessine le mot', 'Faire deviner un mot anglais', 'an'], ['symetrie', 'Symétrie', 'Compléter la figure', 'em']];
 JEUX.push(...JEUX2); Object.assign(A, A2);
-V.jeux = () => hero('', 'Jeux', 'Réviser sans s’en rendre compte.', 'artiste') + `<main><h2>Jeux illustrés</h2><div class="g2">${[...JEUX2, ...JEUX.filter(x => !JEUX2.includes(x))].map(([g, t, s, c], i) => `${i === JEUX2.length ? '</div><h2>Toutes les matières</h2><div class="g2">' : ''}` + `<button class="tuile ${c}" data-a="jeu" data-g="${g}"><b>${t}</b><small>${s}</small></button>`).join('')}<button class="tuile co" data-a="college"><b>Je suis prêt(e) pour le collège</b><small>Le grand quiz</small></button></div><p class="info">Les jeux utilisent les chapitres cochés dans « Matières ».</p></main>`;
+V.jeux = () => hero('', 'Jeux', 'Réviser sans s’en rendre compte.', 'manette') + `<main><h2>Jeux illustrés</h2><div class="g2">${[...JEUX2, ...JEUX.filter(x => !JEUX2.includes(x))].map(([g, t, s, c], i) => `${i === JEUX2.length ? '</div><h2>Toutes les matières</h2><div class="g2">' : ''}` + `<button class="tuile ${c}" data-a="jeu" data-g="${g}"><b>${t}</b><small>${s}</small></button>`).join('')}<button class="tuile co" data-a="college"><b>Je suis prêt(e) pour le collège</b><small>Le grand quiz</small></button></div><p class="info">Les jeux utilisent les chapitres cochés dans « Matières ».</p></main>`;
 const avecSch = f => SCHEMAS.map((s, i) => i).filter(i => vuCh(SCHEMAS[i].ch) && (!f || f(SCHEMAS[i])));
 function lanceJeu(g, o = {}) {
   silence(); const ret = o.ret || (J ? J.ret : vue === 'jeux' ? ['jeux'] : [vue, arg]), prec = J?.g === g ? J.cle : null, tire = L => { const M = L.filter(x => x !== prec); return pris(M.length ? M : L); };
@@ -184,7 +184,3 @@ A.encore = (av => () => { const s = ses; if (s.k !== 'co') return av(); ({ m: ()
 document.addEventListener('change', e => { const t = e.target, c = t.dataset.c; if (c && t.type === 'checkbox') { cocheCh(c, t.checked); garde(); dessine(); $('#' + CSS.escape('v-' + c))?.focus(); } if (cf && t.id === 'cd') cf.d = t.value; if (cf && t.id === 'cm') { cf.m = t.value; cf.ch = ''; dessine(); $('#cm').focus(); } if (cf && t.id === 'cc') cf.ch = t.value; });
 document.addEventListener('input', e => { if (cf && e.target.id === 'ct') cf.t = e.target.value; });
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && ['cell', 'part'].includes(e.target.dataset?.a)) { e.preventDefault(); A[e.target.dataset.a](e.target.dataset); } });
-if (V.controle && vue === 'controle' && !cf) vue = 'accueil';
-hot?.snapshot?.(etat); hot?.ready ? hot.ready(debut) : debut(hot?.data);
-relie();
-recoit();

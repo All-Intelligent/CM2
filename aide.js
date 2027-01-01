@@ -2,10 +2,10 @@
 const TUTO = {
   eleve: [
     ['assise', 'Bienvenue !', 'Cette appli t’aide à réviser ton CM2. Je te montre l’essentiel en une minute.'],
-    ['ecrit', 'Le programme', 'Dans « Matières », chaque chapitre a une fiche, un quiz et un texte à trous. Décoche ce que tu n’as pas encore vu en classe.', 'matieres'],
+    ['livres', 'Le programme', 'Dans « Matières », chaque chapitre a une fiche, un quiz et un texte à trous. Décoche ce que tu n’as pas encore vu en classe.', 'matieres'],
     ['anglais', 'Mes mots', 'Dans « Perso », apprends tes mots d’anglais et de dictée. Écoute, complète les lettres, puis écris-les dans une histoire.', 'dictee'],
     ['maths', 'Ma semaine', 'Sur l’accueil, ajoute tes prochains contrôles. L’appli compte les jours et ouvre le bon chapitre.', 'accueil'],
-    ['artiste', 'Les jeux', 'Partage des poissons, colorie des pizzas, range la frise… On révise aussi en jouant.', 'jeux'],
+    ['manette', 'Les jeux', 'Partage des poissons, colorie des pizzas, range la frise… On révise aussi en jouant.', 'jeux'],
     ['globe', 'Mes progrès', 'Le radar montre ce que tu sais bien et ce qu’il faut revoir. Pour changer d’onglet, glisse le doigt vers la gauche ou la droite.', 'progres'],
     ['emc', 'Prêt(e) pour le collège ?', 'Quand tu te sens prêt(e), lance le grand quiz de l’accueil. Il te dit ce qui est su et ce qu’il faut revoir.'],
     ['assise', 'C’est parti !', 'Un peu chaque jour suffit : dix minutes, c’est déjà très bien. L’aide est toujours en bas de l’accueil.']
@@ -14,7 +14,7 @@ const TUTO = {
     ['meca', 'Deux applis', 'Ici, vous préparez les mots et les leçons avec Claude. L’élève révise dans son appli, sur son appareil, sans compte et sans IA.'],
     ['anglais', 'Ajouter des mots', 'Dans « Parents », choisissez Anglais ou Dictée, puis ajoutez une photo ou écrivez les mots. Claude prépare la liste : relisez-la avant d’enregistrer.', 'listes'],
     ['maths', 'La semaine', 'Donnez à chaque liste le numéro de semaine de l’école, et dites quand l’apprendre. L’élève choisira les semaines à réviser.'],
-    ['labo', 'Leçons et devoirs', 'Dans « Perso », « Créer un outil de révision » transforme la photo d’une leçon ou d’un devoir en quiz, cartes ou exercices.', 'cours'],
+    ['lunettes', 'Leçons et devoirs', 'Dans « Perso », « Créer un outil de révision » transforme la photo d’une leçon ou d’un devoir en quiz, cartes ou exercices.', 'cours'],
     ['globe', 'Envoyer à l’élève', 'Dans « Parents », « Envoyer des cours et des mots » prépare un lien. Envoyez-le par message : l’élève l’ouvre et touche « Ajouter ».', 'listes'],
     ['assise', 'À vous !', 'Commencez par une petite liste, pour voir. L’aide est en bas de l’accueil et dans « Parents ».']
   ]

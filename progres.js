@@ -71,3 +71,9 @@ document.addEventListener('touchend', e => {
   const K = Object.keys(NV), i = K.indexOf($('#nav [aria-current]')?.dataset.v), n = K[i + (dx < 0 ? 1 : -1)]; if (i < 0 || !n) return;
   va(n); app.classList.add(dx < 0 ? 'gli-g' : 'gli-d'); setTimeout(() => app.classList.remove('gli-g', 'gli-d'), 260);
 }, { passive: true });
+
+/* ---------- Démarrage : toujours à la fin du dernier fichier ---------- */
+if (V.controle && vue === 'controle' && !cf) vue = 'accueil';
+hot?.snapshot?.(etat); hot?.ready ? hot.ready(debut) : debut(hot?.data);
+relie();
+recoit();

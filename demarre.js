@@ -1,4 +1,4 @@
-window.APPLI_DATE = '01/01/2027 à 21:36';
+window.APPLI_DATE = '01/01/2027 à 21:47';
 window.APPLI_ENFANT = 1;
 addEventListener('error', e => { if (document.querySelector('#nav button') || !e.message) return; const p = document.createElement('p'); p.className = 'av'; p.style.margin = '18px 16px'; p.textContent = 'L’appli n’a pas pu démarrer : ' + e.message; document.getElementById('app').append(p); });
 /* Nouvelle version : l'appli se recharge seule, dès qu'aucun exercice, jeu ou champ n'est en cours. */

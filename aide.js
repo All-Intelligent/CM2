@@ -5,7 +5,7 @@ const TUTO = {
     ['livres', 'Le programme', 'Dans « Matières », chaque chapitre a une fiche, un quiz et un texte à trous. Décoche ce que tu n’as pas encore vu en classe.', 'matieres'],
     ['anglais', 'Mes mots', 'Dans « Perso », apprends tes mots d’anglais et de dictée. Écoute, complète les lettres, puis écris-les dans une histoire.', 'dictee'],
     ['maths', 'Ma semaine', 'Sur l’accueil, ajoute tes prochains contrôles. L’appli compte les jours et ouvre le bon chapitre.', 'accueil'],
-    ['manette', 'Les jeux', 'Partage des poissons, garnis des pizzas, range la frise… On révise aussi en jouant.', 'jeux'],
+    ['manette', 'Les jeux', 'Révise tes tables, partage des poissons, garnis des pizzas, range la frise… On révise aussi en jouant.', 'jeux'],
     ['diplome', 'Mes progrès', 'Le radar montre ce que tu sais bien et ce qu’il faut revoir. Pour changer d’onglet, glisse le doigt vers la gauche ou la droite.', 'progres'],
     ['emc', 'Prêt(e) pour le collège ?', 'Quand tu te sens prêt(e), lance le grand quiz de l’accueil. Il te dit ce qui est su et ce qu’il faut revoir.'],
     ['assise', 'C’est parti !', 'Un peu chaque jour suffit : dix minutes, c’est déjà très bien. L’aide est toujours en bas de l’accueil.']
@@ -31,6 +31,7 @@ const AIDE = {
     ['Comment préparer un contrôle ?', ['Sur l’accueil, touche « Ajouter un contrôle ».', 'Choisis la date, la matière et le chapitre.', 'Touche le contrôle dans « Ma semaine » pour réviser.'], 'accueil', 'L’accueil'],
     ['Comment lire mon radar ?', ['Ouvre « Progrès ». Chaque pointe est une matière. Plus elle va loin du centre, mieux tu sais.', 'Le trait plein, c’est aujourd’hui. Les pointillés, c’est le départ.', 'Touche une matière pour voir son radar, puis « Réviser » à côté d’un point.', 'Il faut au moins 3 réponses pour placer un point. Les jeux ne comptent pas.'], 'progres', 'Mes progrès'],
     ['Comment changer d’onglet sans toucher la barre ?', ['Glisse le doigt vers la gauche pour l’onglet suivant, vers la droite pour le précédent.', 'Pendant un quiz, un exercice ou un jeu, c’est désactivé. Tu ne perds pas ta partie.']],
+    ['Comment apprendre mes tables ?', ['Dans « Jeux », ouvre « Calcul éclair ». Choisis tes tables, puis « C’est parti ! ».', 'Un calcul raté revient un peu plus tard. Le petit nombre, comme 5/9, montre ce que tu sais dans chaque table.', 'Le « Mode × 2 » double le nombre à chaque fois : 2, 4, 8, 16… jusqu’au million.'], 'jeux', 'Ouvrir les jeux'],
     ['Je ne sais pas faire une division, une dictée…', ['Dans « Matières », ouvre « Méthodes ». Chaque fiche montre les étapes.', 'Pour la division, essaie aussi le jeu « Division posée ».'], 'methodes', 'Les méthodes'],
     ['Comment mettre mon prénom ?', ['En bas de l’accueil, touche « Mettre mon prénom ».', 'Il reste sur cet appareil. Tu peux le changer ou l’effacer.'], 'moi', 'Mon prénom']
   ],

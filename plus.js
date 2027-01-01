@@ -23,7 +23,7 @@ const ligneC = (c, gros) => `<div class="ctl ${c.m}"><span class="j">${dans(c.d)
 V.accueil = () => {
   const d = new Date(), lun = (d.getDay() + 6) % 7, C = ctrls(), p = C[0];
   const sem = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((n, i) => { const k = plus(i - lun); return `<span><i class="${S.jours[k] ? 'fait' : ''} ${i === lun ? 'auj' : ''} ${C.some(c => c.d === k) ? 'ct' : ''}"></i>${n}</span>`; }).join('');
-  const aFaire = k => listes(k).flatMap(l => l.mots).filter(w => du(k, w)).length;
+  const aFaire = k => enCours(k).flatMap(l => l.mots).filter(w => du(k, w)).length;
   const auj = S.jours[jour()] || 0, dern = Object.keys(S.college).sort().pop();
   return hero('', MOI.p ? `Bonjour, ${h(MOI.p)} !` : 'Objectif CM2', p && ecart(p.d) <= 3 ? `Contrôle ${ecart(p.d) ? (ecart(p.d) === 1 ? 'demain' : 'dans ' + ecart(p.d) + ' jours') : 'aujourd’hui'}. On révise ?` : auj ? `${auj} réponse${auj > 1 ? 's' : ''} aujourd’hui. Continue !` : 'On commence par quoi ?', 'assise') + `<main>
     <section class="card"><h2>Ma semaine</h2><div class="sem">${sem}</div>${C.length ? `<h2>${C.length > 1 ? 'Prochains contrôles' : 'Prochain contrôle'}</h2>${C.slice(0, 4).map(c => ligneC(c)).join('')}` : '<p class="info">Aucun contrôle prévu. Ajoute le prochain pour réviser à temps.</p>'}<button class="btn gris" data-a="nouvc">Ajouter un contrôle</button></section>
@@ -178,7 +178,7 @@ A.caresse = () => { if (!$('.masc.joue')) filme('calin'); };
 const bouge = () => { actif = Date.now(); if (dort) { dort = false; if ($('.masc .f-endort')) filme('reveil'); } };
 for (const e of ['pointerdown', 'keydown', 'scroll']) addEventListener(e, bouge, { passive: true, capture: true });
 setInterval(() => { const b = $('.masc'); if (!b || document.hidden || dort) return; const t = Date.now() - actif; if (t > 40000) { dort = true; filme('endort'); } else if (b.dataset.m === 'assise' && !b.classList.contains('joue') && Math.random() < .4) filme('clin'); }, 6000);
-const apresAvant = apresDessin; apresDessin = () => { apresAvant(); dort = false; const b = $('.masc[data-m=bravo]'); if (b && ses) setTimeout(() => b.isConnected && filme('calin'), 500); };
+const apresAvant = apresDessin; apresDessin = () => { apresAvant(); voitTrou(); dort = false; const b = $('.masc[data-m=bravo]'); if (b && ses) setTimeout(() => b.isConnected && filme('calin'), 500); };
 const lireAvant = A.lire; A.lire = () => J?.g === 'dessin' ? dire(J.w[0], 'en') : lireAvant();
 A.encore = (av => () => { const s = ses; if (s.k !== 'co') return av(); ({ m: () => A.quizm({ k: s.re[1] }), c: () => A.quizc({ id: s.re[1] }), x: () => A.exosc({ id: s.re[1] }), f: () => A.cartesc({ id: s.re[1] }) })[s.re[0]](); })(A.encore);
 document.addEventListener('change', e => { const t = e.target, c = t.dataset.c; if (c && t.type === 'checkbox') { cocheCh(c, t.checked); garde(); dessine(); $('#' + CSS.escape('v-' + c))?.focus(); } if (cf && t.id === 'cd') cf.d = t.value; if (cf && t.id === 'cm') { cf.m = t.value; cf.ch = ''; dessine(); $('#cm').focus(); } if (cf && t.id === 'cc') cf.ch = t.value; });

@@ -295,6 +295,45 @@ const TEXTE = `
 ? Un synonyme de « bâtir » est… | construire | détruire | habiter | Ils ont presque le même sens.
 ~ Dans « incroyable », « in- » est un [préfixe] et « -able » est un [suffixe]. « Croire » et « incroyable » sont de la même [famille]. | radical, phrase
 @ hi
+# h-soleil | Louis XIV, le Roi-Soleil
+- **1643** : Louis XIII meurt. Louis XIV devient roi à presque **5 ans**. Sa mère, **Anne d’Autriche**, dirige le pays avec **Mazarin** : c’est la **régence**.
+- **La Fronde** : des nobles se révoltent et veulent prendre le pouvoir. Ils échouent, mais Louis XIV se méfiera d’eux toute sa vie.
+- **1661** : il décide de gouverner **seul**. C’est la **monarchie absolue de droit divin** : il dit tenir son pouvoir de Dieu. Il fait les lois, rend la justice, décide des impôts et de la guerre.
+- **Versailles** : il transforme un pavillon de chasse en un immense palais. Il montre sa puissance et **surveille les nobles**. La vie de la cour suit des règles strictes : l’**étiquette**.
+- **1685** : il supprime l’**édit de Nantes**. Les protestants sont persécutés et beaucoup quittent la France.
+- Guerres, impôts, fêtes, hivers glacés, famine : le peuple souffre. Le roi meurt en **1715**, à 76 ans.
+! Le soleil est son emblème : il veut briller au-dessus de tous, et que tout tourne autour de lui.
+? Pourquoi Anne d’Autriche dirige-t-elle le pays en 1643 ? | Louis XIV est trop jeune | Louis XIV est très malade | Louis XIV est à la guerre | Il a presque 5 ans : c’est la régence.
+? Qu’est-ce que la Fronde ? | une révolte de nobles | une fête à Versailles | un impôt sur le sel | Certains seigneurs veulent prendre le pouvoir.
+? « De droit divin » veut dire que le roi… | tient son pouvoir de Dieu | est élu par les évêques | partage son pouvoir | Il n’a de comptes à rendre à personne.
+? Pourquoi Louis XIV fait-il venir les nobles à la cour ? | pour les surveiller | pour les enrichir | pour les instruire | Il craint de nouveaux complots.
+~ Louis XIV a pour emblème le [soleil]. Il fait agrandir le château de [Versailles]. La vie de la cour suit une règle stricte, l’[étiquette]. | lion, Paris
+# h-regimes | Rois, empereur et républiques, 1815-1870
+- **1815-1830, la Restauration** : les rois reviennent. **Louis XVIII** règne avec modération, puis son frère **Charles X** veut rétablir la monarchie absolue.
+- **Juillet 1830** : trois jours de révolution à Paris, les **Trois Glorieuses**. Charles X s’enfuit.
+- **1830-1848, la monarchie de Juillet** : **Louis-Philippe** est « roi des Français ».
+- **Février 1848** : nouvelle révolution. La **IIᵉ République** donne le droit de vote à tous les hommes et abolit l’**esclavage**.
+- **Décembre 1851** : le président **Louis-Napoléon Bonaparte** fait un **coup d’État**.
+- **1852-1870, le Second Empire** : il devient l’empereur **Napoléon III**. Il perd la guerre contre la Prusse à **Sedan**.
+! Un régime politique, c’est la façon dont un pays est gouverné : monarchie, empire ou république.
+? Qui est roi pendant la monarchie de Juillet ? | Louis-Philippe | Charles X | Louis XVIII | On l’appelle le roi des Français.
+? Comment appelle-t-on la révolution de juillet 1830 ? | les Trois Glorieuses | la Semaine sanglante | la Grande Fronde | Elle dure trois jours : les 27, 28 et 29 juillet.
+? Qui est Napoléon III ? | le neveu de Napoléon Iᵉʳ | le frère de Louis XVI | le fils de Charles X | Il s’appelle Louis-Napoléon Bonaparte.
+? Un coup d’État, c’est… | prendre le pouvoir par la force | gagner une grande élection | signer un traité de paix | Louis-Napoléon Bonaparte en fait un en décembre 1851.
+~ De 1815 à 1830, les rois reviennent : c’est la [Restauration]. En 1848 naît la [IIᵉ] République. En 1852 commence le Second [Empire]. | Ve, traité
+# h-3rep | La IIIᵉ République, 1870-1892
+- **1870** : la France entre en guerre contre la **Prusse**. Le **2 septembre**, Napoléon III est battu à **Sedan**. Le **4 septembre**, la **IIIᵉ République** est proclamée.
+- **Janvier 1871** : la France est vaincue. Par le **traité de Francfort**, en mai, elle perd l’**Alsace** et une partie de la **Lorraine**.
+- **Mars à mai 1871, la Commune de Paris** : les Parisiens se révoltent contre le gouvernement d’**Adolphe Thiers**. L’armée écrase la révolte.
+- **1875** : des lois constitutionnelles organisent la **séparation des pouvoirs** : exécutif, législatif et judiciaire.
+- **Grandes lois** : liberté de la presse et de réunion (**1881**), école de Jules Ferry (**1881-1882**), syndicats autorisés (**1884**, loi Waldeck-Rousseau).
+- **1889** : exposition universelle et tour Eiffel. **1892** : la République fête ses **cent ans**.
+! Cent ans après quoi ? Après la Iʳᵉ République, proclamée en 1792.
+? Quand la IIIᵉ République est-elle proclamée ? | le 4 septembre 1870 | le 14 juillet 1789 | le 11 novembre 1918 | Deux jours après la défaite de Sedan.
+? Que perd la France avec le traité de Francfort ? | l’Alsace et la Lorraine | la Savoie et Nice | la Corse et la Bretagne | Une partie de la Lorraine seulement.
+? La Commune de Paris est une révolte… | des Parisiens | des Prussiens | des rois d’Europe | Ils se dressent contre le gouvernement de Thiers.
+? Qu’autorise la loi Waldeck-Rousseau de 1884 ? | les syndicats | les partis royalistes | les congés payés | Un syndicat défend les travailleurs.
+~ Napoléon III est battu à [Sedan]. En 1871, Paris se révolte : c’est la [Commune]. En 1892, la République fête ses [cent] ans. | Versailles, mille
 # h-republique | Vers la République
 - **1792** : la Première République est proclamée, pendant la Révolution française.
 - Au XIXᵉ siècle, la France change souvent de régime : rois, empereurs, républiques. Il y a des révolutions en **1830** et en **1848**.
@@ -716,6 +755,17 @@ const TEXTE = `
 ? « How old are you? » demande… | ton âge | ton nom | ton adresse | Old : vieux, âgé.
 ? « Can you ride a bike? » On répond… | Yes, I can. | Yes, I am. | Yes, I have. | On reprend « can ».
 ~ [What]’s your name? [How] old are you? [Where] do you live? [Can] you play the piano? | Who, Is
+# a-lieu | Where are you? Se repérer
+- **Where are you?** : où es-tu ? On répond **I am…** ou **I’m…** suivi du lieu.
+- **in** the box : dans la boîte. **on** the box : sur la boîte. **under** the box : sous la boîte.
+- **behind** the box : derrière la boîte. **in front of** the box : devant la boîte.
+- **next to** the box : à côté de la boîte. **between** the boxes : entre les boîtes.
+! On dit **between the boxes**, au pluriel : il faut être entre deux choses.
+? « Where is the cat? » | under the box | on the box | in the box | Under : sous.
+? « Where is the cat? » Regarde bien ! | behind the box | on the box | under the box | Behind : derrière.
+? « next to » veut dire… | à côté de | à l’intérieur de | au-dessus de | Next to the box : à côté de la boîte.
+? « Where are you? » On répond… | I am in the garden. | I am ten years old. | I am very happy. | Where : où. On donne un lieu.
+~ The cat is not in the box, it is [behind] it. The ball is [under] the table, on the floor. I am [between] two boxes. | who, when
 # a-temps | Dates, heures et météo
 - Jours : Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.
 - Mois : January, February, March, April, May, June, July, August, September, October, November, December.
@@ -743,4 +793,4 @@ const CH = {}; { let m, c; for (const l of TEXTE.split('\n')) { const t = l.slic
   case '@': m = t; break; case '#': c = CH[p[0]] = { id: p[0], mat: m, t: p[1], e: [], qcm: [] }; break; case '-': c.e.push(t); break; case '!': c.p = t; break;
   case '?': c.qcm.push({ t: p[0], r: p[1], f: [p[2], p[3]], ex: p[4] }); break; case '~': c.trou = p[0]; c.intrus = p[1].split(', '); } } }
 /* Frise : [année, événement, chapitre, précision] */
-const FRISE = [[1789, 'Révolution française', 'h-republique', 'Déclaration des droits de l’homme et du citoyen.'], [1792, 'Première République', 'h-republique', 'La royauté est abolie.'], [1837, 'Train de Paris à Saint-Germain', 'h-industriel', 'L’une des premières lignes de voyageurs en France.'], [1848, 'Abolition de l’esclavage', 'h-republique', 'Et droit de vote pour tous les hommes.'], [1870, 'Troisième République', 'h-republique', 'Elle dure jusqu’en 1940.'], [1882, 'Instruction obligatoire', 'h-ecole', 'Lois de Jules Ferry.'], [1889, 'Tour Eiffel', 'h-industriel', 'Construite pour l’Exposition universelle.'], [1905, 'Églises et État séparés', 'h-democratie', 'Loi de séparation.'], [1914, 'Début de la Grande Guerre', 'h-guerre1', 'Elle dure quatre ans.'], [1918, 'Armistice du 11 novembre', 'h-guerre1', 'Fin des combats de la Première Guerre mondiale.'], [1936, 'Premiers congés payés', 'h-democratie', 'Deux semaines par an.'], [1939, 'Début de la Seconde Guerre', 'h-guerre2', 'Elle dure jusqu’en 1945.'], [1940, 'Appel du 18 juin', 'h-guerre2', 'De Gaulle parle depuis Londres.'], [1944, 'Droit de vote des femmes', 'h-democratie', 'Elles votent pour la première fois en 1945.'], [1945, 'Victoire du 8 mai', 'h-guerre2', 'Fin de la guerre en Europe.'], [1957, 'Traité de Rome', 'h-europe', 'Six pays s’unissent.'], [1958, 'Cinquième République', 'h-democratie', 'C’est la nôtre aujourd’hui.'], [1992, 'Traité de Maastricht', 'h-europe', 'Naissance de l’Union européenne.'], [2002, 'Pièces et billets en euros', 'h-europe', 'Ils remplacent les francs.']];
+const FRISE = [[1643, 'Louis XIV devient roi', 'h-soleil', 'Il a presque 5 ans.'], [1661, 'Louis XIV gouverne seul', 'h-soleil', 'Après la mort de Mazarin.'], [1682, 'La cour à Versailles', 'h-soleil', 'Le roi y surveille les nobles.'], [1685, 'Fin de l’édit de Nantes', 'h-soleil', 'Les protestants sont persécutés.'], [1715, 'Mort de Louis XIV', 'h-soleil', 'Après 72 ans de règne.'], [1789, 'Révolution française', 'h-republique', 'Déclaration des droits de l’homme et du citoyen.'], [1792, 'Première République', 'h-republique', 'La royauté est abolie.'], [1815, 'La Restauration', 'h-regimes', 'Retour des rois.'], [1830, 'Les Trois Glorieuses', 'h-regimes', 'Charles X est chassé.'], [1837, 'Train de Paris à Saint-Germain', 'h-industriel', 'L’une des premières lignes de voyageurs en France.'], [1848, 'Abolition de l’esclavage', 'h-republique', 'Et droit de vote pour tous les hommes.'], [1852, 'Second Empire', 'h-regimes', 'Napoléon III devient empereur.'], [1870, 'Troisième République', 'h-republique', 'Elle dure jusqu’en 1940.'], [1871, 'Traité de Francfort', 'h-3rep', 'La France perd l’Alsace.'], [1875, 'Lois constitutionnelles', 'h-3rep', 'Les pouvoirs sont séparés.'], [1881, 'Liberté de la presse', 'h-3rep', 'Les journaux sont libres.'], [1882, 'Instruction obligatoire', 'h-ecole', 'Lois de Jules Ferry.'], [1884, 'Syndicats autorisés', 'h-3rep', 'Loi Waldeck-Rousseau.'], [1889, 'Tour Eiffel', 'h-industriel', 'Construite pour l’Exposition universelle.'], [1892, 'Cent ans de la République', 'h-3rep', 'Née en 1792.'], [1905, 'Églises et État séparés', 'h-democratie', 'Loi de séparation.'], [1914, 'Début de la Grande Guerre', 'h-guerre1', 'Elle dure quatre ans.'], [1918, 'Armistice du 11 novembre', 'h-guerre1', 'Fin des combats de la Première Guerre mondiale.'], [1936, 'Premiers congés payés', 'h-democratie', 'Deux semaines par an.'], [1939, 'Début de la Seconde Guerre', 'h-guerre2', 'Elle dure jusqu’en 1945.'], [1940, 'Appel du 18 juin', 'h-guerre2', 'De Gaulle parle depuis Londres.'], [1944, 'Droit de vote des femmes', 'h-democratie', 'Elles votent pour la première fois en 1945.'], [1945, 'Victoire du 8 mai', 'h-guerre2', 'Fin de la guerre en Europe.'], [1957, 'Traité de Rome', 'h-europe', 'Six pays s’unissent.'], [1958, 'Cinquième République', 'h-democratie', 'C’est la nôtre aujourd’hui.'], [1992, 'Traité de Maastricht', 'h-europe', 'Naissance de l’Union européenne.'], [2002, 'Pièces et billets en euros', 'h-europe', 'Ils remplacent les francs.']];

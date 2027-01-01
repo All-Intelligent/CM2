@@ -20,7 +20,7 @@ range();
 /* Les mots de la semaine sont la première partie de « Révision perso » */
 const motsPerso = () => `<section class="card"><h2>Mes mots de la semaine</h2>${['en', 'di'].map(k => { const n = enCours(k).flatMap(l => l.mots), f = n.filter(w => du(k, w)).length; return `<button class="chip ${k}" style="width:100%" data-v="${k === 'en' ? 'anglais' : 'dictee'}"><b>${NOM[k]}</b><small>${listes(k).length} liste${listes(k).length > 1 ? 's' : ''}, ${f ? f + ' mot' + (f > 1 ? 's' : '') + ' à travailler' : 'tout est à jour'}</small></button>`; }).join('')}</section>`;
 const videCours = (qui) => `<section class="card"><p>${qui}</p></section>`;
-V.cours = () => hero('sc', 'Révision perso', 'Mes mots, mes leçons, mes devoirs.', 'lunettes') + `<main class="sc">${motsPerso()}${parMatiere() || videCours('Une leçon à apprendre, un devoir à préparer ? Demande à un adulte de le prendre en photo : tu auras un quiz, des cartes et des exercices.')}<button class="btn" data-a="nouvcours">Créer un outil de révision (parents)</button></main>`;
+V.cours = () => hero('sc', 'Révision perso', 'Mes mots, mes leçons, mes devoirs.', 'lunettes') + `<main class="sc">${motsPerso()}${carteParc()}${parMatiere() || videCours('Une leçon à apprendre, un devoir à préparer ? Demande à un adulte de le prendre en photo : tu auras un quiz, des cartes et des exercices.')}<button class="btn" data-a="nouvcours">Créer un outil de révision (parents)</button></main>`;
 /* Outils proposés selon ce qui est photographié */
 const OUTILS = { qcm: ['QCM', 'Trois réponses au choix'], cartes: ['Cartes', 'Question, puis réponse'], trou: ['Texte à trous', 'Compléter la leçon'], exos: ['Exercices', 'Calculs à faire'] };
 let choix = { genre: 'lecon', o: ['qcm', 'cartes', 'trou'] };

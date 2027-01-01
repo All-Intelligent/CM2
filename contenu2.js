@@ -216,6 +216,30 @@ const TEXTE2 = `
 ? Quel suffixe transforme « calme » en adverbe ? | -ment | -eur | -age | Calmement.
 ? Dans le dictionnaire, quel mot vient en premier ? | lapin | lavage | lecture | On compare lettre après lettre : lap, lav, lec.
 ~ « Content » et « heureux » sont des [synonymes]. « Chaud » et « froid » sont des [antonymes]. Dans « parapluie », « para- » est un [préfixe]. | suffixe, homonymes
+# h-soleil
+? À quel âge Louis XIV devient-il roi ? | presque 5 ans | presque 15 ans | presque 25 ans | Son père, Louis XIII, meurt en 1643.
+? Que décide Louis XIV en 1661 ? | de gouverner seul | de quitter le trône | de faire voter le peuple | Mazarin vient de mourir.
+? L’étiquette, à la cour, c’est… | des règles très strictes | le prix des vêtements | la liste des impôts | Elle fixe le rôle de chacun, du lever au coucher du roi.
+? Qu’était Versailles à l’origine ? | un pavillon de chasse | une prison royale | une grande église | Louis XIII l’avait fait construire dans la forêt.
+? Que se passe-t-il pour les protestants en 1685 ? | ils sont persécutés | ils prennent le pouvoir | ils deviennent nobles | Le roi a supprimé l’édit de Nantes.
+? Pourquoi le peuple aime-t-il peu le roi à la fin du règne ? | à cause des impôts et de la faim | à cause de sa grande jeunesse | à cause de la fin des guerres | Les guerres et les fêtes coûtent cher.
+~ Louis XIV gouverne [seul] à partir de 1661. Son pouvoir est dit de droit [divin]. Il meurt en [1715]. | 1815, humain
+# h-regimes
+? Quels sont les rois de la Restauration ? | Louis XVIII et Charles X | Louis XIV et Louis XV | Napoléon Iᵉʳ et Napoléon III | Ce sont deux frères de Louis XVI.
+? Que fait la IIᵉ République en 1848 ? | elle abolit l’esclavage | elle rappelle le roi | elle supprime le vote | Et tous les hommes peuvent voter.
+? Comment finit le Second Empire ? | par la défaite de Sedan | par la mort de l’empereur | par une élection perdue | En 1870, face à la Prusse.
+? Quel régime vient juste avant la IIIᵉ République ? | le Second Empire | la Restauration | la monarchie de Juillet | Il dure de 1852 à 1870.
+? Que veut Charles X ? | rétablir la monarchie absolue | donner le vote aux femmes | fonder une république | Le peuple de Paris se révolte en juillet 1830.
+? Dans une république, le chef de l’État… | n’est pas un roi | règne toute sa vie | est le fils du précédent | Il est élu pour un temps limité.
+~ [Charles] X doit fuir en 1830. Louis-Philippe lui succède et règne jusqu’en [1848]. Louis-Napoléon devient l’empereur Napoléon [III]. | Ier, 1870
+# h-3rep
+? Contre quel pays la France entre-t-elle en guerre en 1870 ? | la Prusse | l’Angleterre | l’Espagne | Elle est alliée à d’autres États allemands.
+? Qui dirige le gouvernement au moment de la Commune ? | Adolphe Thiers | Jules Ferry | Louis-Philippe | Les Parisiens lui reprochent la défaite.
+? Que sépare-t-on en 1875 ? | les trois pouvoirs | les trois régions | les trois armées | Exécutif, législatif et judiciaire.
+? Quelle liberté est garantie par une loi de 1881 ? | celle de la presse | celle de la chasse | celle du commerce | Les journaux peuvent publier librement.
+? Pourquoi fête-t-on la République en 1892 ? | elle est née cent ans avant | elle vient de gagner la guerre | elle a changé de drapeau | La Iʳᵉ République date de 1792.
+? Que montre l’exposition universelle de 1889 ? | la réussite de la France | la défaite de la Prusse | le retour du roi | La tour Eiffel en est le symbole.
+~ La IIIᵉ République naît le 4 [septembre] 1870. Les lois de Jules [Ferry] concernent l’école. En 1889, on admire la tour [Eiffel]. | juillet, Thiers
 # h-republique
 ? Quel événement commence en 1789 ? | la Révolution française | la Première Guerre mondiale | l’Empire de Napoléon | La République vient trois ans plus tard.
 ? La Troisième République est proclamée en… | 1870 | 1848 | 1958 | La Deuxième date de 1848. | av:republiques
@@ -512,6 +536,14 @@ const TEXTE2 = `
 ? « When is your birthday? » On répond… | In May. | In London. | My cake. | When : quand.
 ? « Do you like tea? » On répond… | Yes, I do. | Yes, I am. | Yes, I can. | On reprend « do ».
 ~ [When] is your birthday? [Who] is this boy? [Do] you like apples? | Are, Why
+# a-lieu
+? « Where is the cat? » It is… | between the boxes | behind the boxes | under the boxes | Between : entre deux choses.
+? « Where is the cat? » It is… the box. | in front of | on top of | inside | In front of : devant.
+? « on the box » veut dire… | sur la boîte | sous la boîte | dans la boîte | On : sur. Under : sous. In : dans.
+? « Where is the cat? » It is… the box. | next to | under | behind | Next to : à côté de.
+? « The keys are in the bag. » Les clés sont… | dans le sac | sur le sac | près du sac | In : dans.
+? Comment dit-on « derrière l’école » ? | behind the school | between the schools | in the school | Behind : derrière.
+~ The book is [on] the table. My shoes are [under] the bed. The dog is [next] to me. | between, where
 # a-temps
 ? Quel jour vient après « Friday » ? | Saturday | Sunday | Thursday | Vendredi, puis samedi.
 ? « It’s a quarter past two. » Il est… | 2 h 15 | 1 h 45 | 2 h 45 | Past : après l’heure.

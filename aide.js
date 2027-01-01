@@ -36,7 +36,7 @@ const AIDE = {
   ],
   commun: [
     ['On n’entend pas la voix', ['Monte le son et vérifie que l’appareil n’est pas en silencieux.', 'Dans « REG », touche « Essayer en français » ou « Essayer en anglais ».', 'Au même endroit, choisis une autre voix. Elles viennent de l’appareil (Google, Apple…), sans compte.', 'Si une langue manque, un adulte peut l’ajouter dans les réglages de l’appareil, à « Synthèse vocale » ou « Contenu énoncé ».'], 'listes', 'Essayer la voix'],
-    ['L’appli n’affiche pas les nouveautés', ['Ferme l’appli, puis rouvre-la. Il faut parfois le faire deux fois.', 'Les progrès sont gardés.']]
+    ['L’appli n’affiche pas les nouveautés', ['Reste quelques secondes sur l’accueil avec Internet : l’appli se met à jour seule.', 'Sinon, ferme l’appli, puis rouvre-la.', 'Les progrès sont gardés.']]
   ],
   enfant: [
     ['J’ai reçu un lien de mes parents', ['Ouvre le lien sur cet appareil, puis touche « Ajouter ».', 'Si rien ne se passe, copie le lien en entier. Colle-le dans « Réglages », « Recevoir ».', 'Le même lien peut servir deux fois : rien n’est mis en double.'], 'listes', 'Recevoir'],

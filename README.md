@@ -7,4 +7,4 @@ Application web de révision du CM2, pour un usage familial : fiches, schémas, 
 - Chapitres tirés des programmes officiels de CM2 pour 2026-2027. Fiches et questions rédigées avec l'aide d'une IA, **non validées par un enseignant**.
 - **Dépôt public : n'y déposer ni photo de cahier, ni nom, ni cours d'élève.**
 
-Polices Atkinson Hyperlegible et Bricolage Grotesque : licences dans `fonts/`. Images de la mascotte générées par IA et fournies pour le projet.
+Polices Atkinson Hyperlegible et Bricolage Grotesque : licences dans `fonts/`. Mascotte et dessins générés par IA et fournis pour le projet.

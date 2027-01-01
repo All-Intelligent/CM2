@@ -4,7 +4,8 @@ const mel = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const
 const nb = x => { const [e, d] = String(Math.round(x * 1000) / 1000).split('.'); return e.replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f') + (d ? ',' + d : ''); };
 const pgcd = (a, b) => b ? pgcd(b, a % b) : a;
 const THEMES = {
-  tables: 'Tables', mental: 'Calcul mental', decimaux: 'Nombres décimaux', fractions: 'Fractions', mesures: 'Mesures', problemes: 'Problèmes' };
+  tables: 'Tables', mental: 'Calcul mental', decimaux: 'Nombres décimaux', fractions: 'Fractions', mesures: 'Mesures', problemes: 'Problèmes', durees: 'Durées', proportion: 'Proportionnalité', multiples: 'Multiples et diviseurs', figures: 'Angles et figures', suites: 'Suites et nombres cachés' };
+const THEMES_FR = { conj: 'Conjugaison', pluriel: 'Pluriels' };
 const G = {
   tables(n) {
     const a = al(n === 1 ? 2 : 3, n === 1 ? 6 : 9), b = al(n === 1 ? 2 : 4, 9), p = a * b;
@@ -70,5 +71,52 @@ const G = {
       { t: `Sam a ${x} fois plus de cartes que Léo. Ensemble, ils en ont ${(x + 1) * y}. Combien Léo en a-t-il ?`, r: y, ex: `Ensemble, cela fait ${x + 1} parts égales : ${(x + 1) * y} ÷ ${x + 1} = ${y}` }]);
   }
 };
+Object.assign(G, {
+  durees(n) {
+    const H = (h, m) => `${h} h${m ? ' ' + String(m).padStart(2, '0') : ''}`, a = al(2, 9), m = pris([10, 15, 20, 25, 35, 40, 50]);
+    if (n === 1) return pris([{ t: `${a} min = ? s`, r: a * 60, u: 's', ex: `1 min = 60 s, donc ${a} × 60 = ${a * 60} s` }, { t: `1 h ${m} = ? min`, r: 60 + m, u: 'min', ex: `60 + ${m} = ${60 + m} min` }, { t: `${al(2, 4)} jours = ? h`, k2: 1 }].filter(x => !x.k2));
+    const h = al(7, 17), d = al(1, 2) * 60 + m, x = pris([10, 20, 30, 40, 45]), f = h * 60 + x + d;
+    if (n === 2) return pris([{ t: `${60 * a + m} min, c’est…`, r: `${a} h ${m}`, opts: mel([`${a} h ${m}`, `${a + 1} h ${m}`, `${a} h ${m === 50 ? 5 : m + 5}`]), ex: `${a} × 60 = ${a * 60}, et il reste ${m} min.` }, { t: `De ${H(h, x)} à ${H(Math.floor(f / 60), f % 60)}, combien de minutes ?`, r: d, u: 'min', ex: `${Math.floor(d / 60)} h ${d % 60} min, soit ${d} min.` }]);
+    const r = H(Math.floor(f / 60), f % 60), o = [f + 10, f - 10, f + 60, f - 60].map(v => H(Math.floor(v / 60), v % 60));
+    return { t: `Un trajet commence à ${H(h, x)} et dure ${Math.floor(d / 60)} h ${d % 60}. Il finit à…`, r, opts: mel([r, ...mel(o).slice(0, 2)]), ex: `${H(h, x)} + ${Math.floor(d / 60)} h = ${H(h + Math.floor(d / 60), x)}, puis + ${d % 60} min : ${r}` };
+  },
+  proportion(n) {
+    const a = al(2, 5), p = al(2, 9), b = al(6, 12), v = pris([60, 80, 90, 110, 120]), h = al(2, 5);
+    if (n === 1) return { t: `${a} cahiers coûtent ${a * p} €. Combien coûtent ${a * 2} cahiers ?`, r: a * p * 2, u: '€', ex: `Deux fois plus de cahiers : ${a * p} × 2 = ${a * p * 2} €` };
+    if (n === 2) return pris([{ t: `${a} kg de cerises coûtent ${a * p} €. Combien coûtent ${b} kg ?`, r: b * p, u: '€', ex: `1 kg coûte ${p} €, donc ${b} × ${p} = ${b * p} €` }, { t: `Un train roule à ${v} km/h. Quelle distance fait-il en ${h} h ?`, r: v * h, u: 'km', ex: `${v} × ${h} = ${v * h} km` }]);
+    const [q, d] = pris([[50, 2], [25, 4], [10, 10], [20, 5]]), N = d * al(4, 30), e = pris([5, 10, 20, 50]), c = al(3, 12);
+    return pris([{ t: `${q} % de ${N} = ?`, r: N / d, ex: `${q} %, c’est diviser par ${d} : ${N} ÷ ${d} = ${N / d}` }, { t: `Sur une carte, 1 cm représente ${e} km. Combien de km pour ${c} cm ?`, r: e * c, u: 'km', ex: `${c} × ${e} = ${e * c} km` }]);
+  },
+  multiples(n) {
+    const d = n === 1 ? pris([2, 5, 10]) : al(3, 9), k = al(n === 3 ? 12 : 4, n === 3 ? 25 : 12), M = d * k, f = new Set(); while (f.size < 2) { const x = d * al(k > 6 ? k - 4 : 2, k + 4) + al(1, d - 1); if (x % d) f.add(x); }
+    if (n < 3 || al(0, 1)) return { t: `Lequel est un multiple de ${d} ?`, r: nb(M), opts: mel([M, ...f]).map(nb), ex: `${d} × ${k} = ${M}` };
+    const N = d * al(5, 12) + al(1, d - 1); return { t: `Quel est le plus grand multiple de ${d} plus petit que ${N} ?`, r: N - N % d, ex: `${d} × ${Math.floor(N / d)} = ${N - N % d}, et ${N - N % d + d} dépasse ${N}.` };
+  },
+  figures(n) {
+    const c = al(3, 15), D = al(3, 20), k = al(25, 70);
+    if (n === 1) return pris([{ t: `Un cercle a un rayon de ${D} cm. Quel est son diamètre ?`, r: 2 * D, u: 'cm', ex: `2 × ${D} = ${2 * D} cm` }, { t: `Un carré a des côtés de ${c} cm. Quel est son périmètre ?`, r: 4 * c, u: 'cm', ex: `4 × ${c} = ${4 * c} cm` }]);
+    if (n === 2) { const a = pris([al(10, 80), 90, al(100, 170)]), r = a < 90 ? 'aigu' : a > 90 ? 'obtus' : 'droit'; return pris([{ t: `Un angle de ${a}° est…`, r, opts: mel(['aigu', 'droit', 'obtus']), ex: 'Moins de 90° : aigu. 90° : droit. Plus de 90° : obtus.' }, { t: `Deux angles forment un angle droit. L’un mesure ${k}°. L’autre mesure…`, r: 90 - k, u: '°', ex: `90 − ${k} = ${90 - k}°` }]); }
+    const L = al(5, 14), l = al(2, L - 1); return pris([{ t: `Un rectangle a une aire de ${L * l} cm² et une longueur de ${L} cm. Quelle est sa largeur ?`, r: l, u: 'cm', ex: `${L * l} ÷ ${L} = ${l} cm` }, { t: `Un carré a un périmètre de ${4 * c} cm. Combien mesure un côté ?`, r: c, u: 'cm', ex: `${4 * c} ÷ 4 = ${c} cm` }, { t: `Un triangle équilatéral a un périmètre de ${3 * c} cm. Combien mesure un côté ?`, r: c, u: 'cm', ex: `3 côtés égaux : ${3 * c} ÷ 3 = ${c} cm` }]);
+  },
+  suites(n) {
+    const a = al(2, 20), p = al(3, 12), m = pris([2, 3]), x = al(4, 30), y = al(5, 30);
+    if (n === 1) return pris([{ t: `${a}, ${a + p}, ${a + 2 * p}, ${a + 3 * p}, ?`, r: a + 4 * p, ex: `On ajoute ${p} à chaque fois.` }, { t: `? + ${y} = ${x + y}`, r: x, ex: `${x + y} − ${y} = ${x}` }]);
+    if (n === 2) { const s = a + 5 * p; return pris([{ t: `${s}, ${s - p}, ${s - 2 * p}, ${s - 3 * p}, ?`, r: s - 4 * p, ex: `On enlève ${p} à chaque fois.` }, { t: `? × ${p} = ${p * x}`, r: x, ex: `${p * x} ÷ ${p} = ${x}` }, { t: `? − ${y} = ${x}`, r: x + y, ex: `${x} + ${y} = ${x + y}` }]); }
+    const d = al(2, 5); return pris([{ t: `${d}, ${d * m}, ${d * m * m}, ${d * m ** 3}, ?`, r: d * m ** 4, ex: `On multiplie par ${m} à chaque fois.` }, { t: `Je pense à un nombre. Je le multiplie par ${p}, puis j’ajoute ${y}. Je trouve ${x * p + y}. Quel est ce nombre ?`, r: x, ex: `${x * p + y} − ${y} = ${x * p}, puis ${x * p} ÷ ${p} = ${x}` }]);
+  },
+  conj(n) {
+    const PR = ['je', 'tu', 'il', 'nous', 'vous', 'ils'], i = al(0, 5), er = pris(['chanter', 'parler', 'donner', 'sauter', 'marcher', 'porter', 'tomber', 'regarder', 'dessiner', 'trouver']), b = er.slice(0, -2);
+    const T = { 'présent': ['e', 'es', 'e', 'ons', 'ez', 'ent'], 'imparfait': ['ais', 'ais', 'ait', 'ions', 'iez', 'aient'], 'futur': ['erai', 'eras', 'era', 'erons', 'erez', 'eront'], 'passé simple': ['ai', 'as', 'a', 'âmes', 'âtes', 'èrent'] };
+    const I = { 'être': { 'présent': 'suis es est sommes êtes sont', 'imparfait': 'étais étais était étions étiez étaient', 'futur': 'serai seras sera serons serez seront', 'passé simple': 'fus fus fut fûmes fûtes furent' }, avoir: { 'présent': 'ai as a avons avez ont', 'imparfait': 'avais avais avait avions aviez avaient', 'futur': 'aurai auras aura aurons aurez auront', 'passé simple': 'eus eus eut eûmes eûtes eurent' }, aller: { 'présent': 'vais vas va allons allez vont', 'imparfait': 'allais allais allait allions alliez allaient', 'futur': 'irai iras ira irons irez iront', 'passé simple': 'allai allas alla allâmes allâtes allèrent' }, faire: { 'présent': 'fais fais fait faisons faites font', 'imparfait': 'faisais faisais faisait faisions faisiez faisaient', 'futur': 'ferai feras fera ferons ferez feront', 'passé simple': 'fis fis fit fîmes fîtes firent' }, dire: { 'présent': 'dis dis dit disons dites disent', 'imparfait': 'disais disais disait disions disiez disaient', 'futur': 'dirai diras dira dirons direz diront' }, venir: { 'présent': 'viens viens vient venons venez viennent', 'imparfait': 'venais venais venait venions veniez venaient', 'futur': 'viendrai viendras viendra viendrons viendrez viendront', 'passé simple': 'vins vins vint vînmes vîntes vinrent' }, pouvoir: { 'présent': 'peux peux peut pouvons pouvez peuvent', 'imparfait': 'pouvais pouvais pouvait pouvions pouviez pouvaient', 'futur': 'pourrai pourras pourra pourrons pourrez pourront' }, prendre: { 'présent': 'prends prends prend prenons prenez prennent', 'imparfait': 'prenais prenais prenait prenions preniez prenaient', 'futur': 'prendrai prendras prendra prendrons prendrez prendront', 'passé simple': 'pris pris prit prîmes prîtes prirent' }, finir: { 'présent': 'finis finis finit finissons finissez finissent', 'imparfait': 'finissais finissais finissait finissions finissiez finissaient', 'futur': 'finirai finiras finira finirons finirez finiront', 'passé simple': 'finis finis finit finîmes finîtes finirent' }, voir: { 'présent': 'vois vois voit voyons voyez voient', 'imparfait': 'voyais voyais voyait voyions voyiez voyaient', 'futur': 'verrai verras verra verrons verrez verront', 'passé simple': 'vis vis vit vîmes vîtes virent' } };
+    const v = n === 1 ? er : pris(Object.keys(I)), F = t => n === 1 ? T[t].map(x => b + x) : I[v][t]?.split(' '), L = (n === 3 ? ['imparfait', 'futur', 'passé simple'] : ['présent', 'imparfait', 'futur']).filter(F), te = pris(L), k = te === 'passé simple' ? pris([2, 5]) : i, r = F(te)[k];
+    const memes = F(te).filter(x => x !== r), autres = ['présent', 'imparfait', 'futur', 'passé simple'].filter(t => t !== te && F(t)).map(t => F(t)[k]).filter(x => x !== r), o = [...new Set([...mel(memes).slice(0, 2), ...mel(autres)])].filter(x => x !== r);
+    const proche = o.sort((x, y) => Math.abs(x.length - r.length) - Math.abs(y.length - r.length)).slice(0, 2), su = k === 0 && /^[aeiouéêèh]/.test(r) ? 'j’' : PR[k] + ' ';
+    return { t: `${v[0].toUpperCase() + v.slice(1)}, ${te} : « ${k === 0 ? 'je (j’)' : PR[k]} … »`, r, opts: mel([r, ...proche]), ex: `${v}, ${te} : ${su}${r}.` };
+  },
+  pluriel(n) {
+    const L = n === 1 ? [['une table', 'des tables', 'des table', 'des tablent'], ['un gâteau', 'des gâteaux', 'des gâteaus', 'des gâteau'], ['un jeu', 'des jeux', 'des jeus', 'des jeu'], ['un nez', 'des nez', 'des nezs', 'des nezes'], ['une souris', 'des souris', 'des souriss', 'des sourises'], ['un bateau', 'des bateaux', 'des bateaus', 'des bateau']] : n === 2 ? [['un cheval', 'des chevaux', 'des chevals', 'des chevaus'], ['un journal', 'des journaux', 'des journals', 'des journeaux'], ['un caillou', 'des cailloux', 'des caillous', 'des caillou'], ['un trou', 'des trous', 'des troux', 'des trou'], ['un genou', 'des genoux', 'des genous', 'des genou'], ['un animal', 'des animaux', 'des animals', 'des animeaux'], ['un pneu', 'des pneus', 'des pneux', 'des pneu']] : [['un œil', 'des yeux', 'des œils', 'des yeuxs'], ['un festival', 'des festivals', 'des festivaux', 'des festival'], ['un travail', 'des travaux', 'des travails', 'des traveaux'], ['un bal', 'des bals', 'des baux', 'des balles'], ['un vieux chat gris', 'de vieux chats gris', 'de vieuxs chats gris', 'de vieux chats griss'], ['un détail', 'des détails', 'des détaux', 'des détail'], ['un beau château', 'de beaux châteaux', 'de beaus châteaux', 'de beaux châteaus'], ['un carnaval', 'des carnavals', 'des carnavaux', 'des carnaval']];
+    const x = pris(L); return { t: `Mets au pluriel : « ${x[0]} »`, r: x[1], opts: mel(x.slice(1)), ex: `${x[0]}, ${x[1]}.` };
+  }
+});
 const gen = (k, n) => { const q = G[k](n); q.k = k; q.r = q.opts ? q.r : nb(q.r); return q; };
-if (typeof module !== 'undefined') module.exports = { gen, THEMES, nb };
+if (typeof module !== 'undefined') module.exports = { gen, THEMES, THEMES_FR, nb };

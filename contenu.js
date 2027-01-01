@@ -65,7 +65,7 @@ const TEXTE = `
 ! L’âge et la taille ne sont pas proportionnels : à 20 ans, on n’est pas deux fois plus grand qu’à 10 ans.
 ? 4 croissants coûtent 6 €. Combien coûtent 8 croissants ? | 12 € | 10 € | 14 € | Deux fois plus de croissants, donc deux fois plus cher.
 ? 5 cahiers pèsent 750 g. Combien pèsent 2 cahiers ? | 300 g | 150 g | 375 g | 1 cahier pèse 150 g, donc 2 cahiers pèsent 300 g.
-? Quelle situation est proportionnelle ? | le prix de l’essence et le nombre de litres | l’âge d’un enfant et la pointure de ses chaussures | l’âge d’une personne et son poids | Chaque litre coûte le même prix.
+? Quelle situation est proportionnelle ? | la quantité d’essence et son prix | l’âge d’un enfant et sa pointure | l’âge d’une personne et son poids | Chaque litre coûte le même prix.
 ? Pour 6 personnes, il faut 300 g de farine. Et pour 3 personnes ? | 150 g | 100 g | 200 g | Deux fois moins de personnes, donc la moitié.
 ~ Si 3 places coûtent 21 €, 1 place coûte [7] € et 5 places coûtent [35] €. Ces grandeurs sont [proportionnelles]. | 28, égales
 # m-algebre | Nombres cachés et suites
@@ -408,7 +408,7 @@ const TEXTE = `
 ! Une voiture électrique ne rejette pas de gaz en roulant, mais il faut de l’énergie pour la fabriquer et la recharger.
 ? Le covoiturage, c’est… | partager une voiture à plusieurs | louer un bus pour sa classe | acheter une deuxième voiture | Moins de voitures pour le même nombre de personnes.
 ? Laquelle est une circulation douce ? | le vélo | la moto | l’avion | Sans moteur à essence.
-? Le développement durable pense… | aussi aux générations futures | seulement aux habitants actuels | seulement à gagner de l’argent | Il protège l’avenir.
+? Le développement durable pense… | aussi aux générations futures | aux habitants actuels et c’est tout | au plus grand bénéfice possible | Il protège l’avenir.
 ? Que rejette une voiture à essence ? | du CO₂ | de l’oxygène pur | rien | Le CO₂ est un gaz à effet de serre.
 ~ Le [vélo] est une circulation douce. Le [covoiturage] permet de partager une voiture. Les moteurs à essence rejettent du [CO₂]. | tunnel, oxygène
 # g-internet | Communiquer grâce à Internet
@@ -563,7 +563,7 @@ const TEXTE = `
 ? À quel besoin répond une lampe frontale ? | s’éclairer | se déplacer | se nourrir | Elle éclaire en laissant les mains libres.
 ? Quelle est la fonction du guidon ? | diriger | freiner | éclairer | Il permet de tourner.
 ? Pourquoi une veste de pluie est-elle en tissu traité ? | pour être imperméable | pour être plus lourde | pour être transparente | Elle ne doit pas laisser passer l’eau.
-? Quelle est la première étape du cycle de vie ? | extraire les matières premières | recycler les pièces de l’objet usé | utiliser l’objet tous les jours | Il faut d’abord des matières pour fabriquer.
+? Quelle est la première étape du cycle de vie ? | extraire des matières premières | recycler les pièces de l’objet usé | utiliser l’objet tous les jours | Il faut d’abord des matières pour fabriquer.
 ~ Un objet technique répond à un [besoin]. Il a des [fonctions]. Le verre et l’acier sont des [matériaux]. | nombres, animaux
 # s-robots | Robots et programmes
 - Un objet programmable **capte** des informations, les **traite**, puis **agit**.

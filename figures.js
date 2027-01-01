@@ -2,13 +2,17 @@
 const FIG = {}, VIG = {};
 const IMQ = (() => {
   const { t, p, c, r, fl, fond, soleil, arbre, S, N, B, R, V, J, G } = TR, s8 = a => a.join('');
-  const sch = ti => SCHEMAS.find(s => s.t === ti), pt = (x, y, n, on = 1) => c(x, y, 15, on ? '#FFE14D' : '#fff') + t(x, y + 6, n, 17);
-  const fig = (ti, d) => ({ t: ti, d });
-  const vers = (ti, k, aide) => { const s = sch(ti), q = s.p[k]; if (!q) throw Error(ti + k); return { av: { ...fig(s.t, s.d + pt(q[0], q[1], '?')), l: aide || 'Regarde le point « ? ».' }, ap: { ...fig(s.t, s.d + pt(q[0], q[1], '✓')), l: q[2] + ' : ' + q[3] } }; };
-  const apres = (ti, k) => { const s = sch(ti), q = s.p[k]; return { ap: { ...fig(s.t, s.d + (q ? pt(q[0], q[1], '✓') : '')), l: q ? q[2] + ' : ' + q[3] : '' } }; };
+  const IM = { 'Le trajet des aliments': 'digestion', 'Un circuit fermé': 'circuit', 'Une chaîne alimentaire': 'chaine', 'Le Soleil et les quatre premières planètes': 'planetes', 'Un volcan en coupe': 'volcan', 'Ombre propre et ombre portée': 'ombre', 'Quatre phases de la Lune': 'lune', 'Les changements d’état de l’eau': 'etats', 'Filtrer de l’eau boueuse': 'filtre', 'Un barrage hydroélectrique': 'barrage', 'De la graine au fruit': 'graine', 'Une petite station météo': 'meteo', 'Un robot qui évite les obstacles': 'robot', 'La ville industrielle': 'ville', 'Le voyage d’un message': 'message', 'Un écoquartier': 'eco', 'Du vote à la loi': 'vote', 'Une tranchée en coupe': 'tranchee', 'Un vélo': 'velo', 'Le cycle de vie du papillon': 'cyclepap', 'Le voyage d’un déchet plastique': 'plastique' };
+  const habille = s => { const k = IM[s.t]; if (!k) return s; const D = DESSINS[k]; Object.assign(s, dessin(k), { k }); s.p = s.p.map((q, i) => [Math.min(305, Math.max(15, D.p[i][0])), Math.min(D.h - 15, Math.max(15, D.p[i][1])), q[2], q[3]]); if (D.c) PIECES[s.t] = D.c; else delete PIECES[s.t]; return s; };
+  SCHEMAS.forEach(habille);
+  const sch = ti => SCHEMAS.find(s => s.t === ti), pt = (x, y, n, on = 1) => c(x, y, 13, on ? '#FFE14D' : '#fff') + t(x, y + 5.5, n, 15);
+  const fig = (ti, d, z) => ({ t: ti, d, ...(z?.h && { h: z.h, g: z.g }) }), ajoute = (s, o) => fig(s.t, (s.g ? s.d : teinte(s.d)) + teinte(o), { h: s.h || 220, g: 1 });
+  const vers = (ti, k, aide) => { const s = sch(ti), q = s.p[k]; if (!q) throw Error(ti + k); return { av: { ...ajoute(s, pt(q[0], q[1], '?')), l: aide || 'Regarde le point « ? ».' }, ap: { ...ajoute(s, pt(q[0], q[1], '✓')), l: q[2] + ' : ' + q[3] } }; };
+  const apres = (ti, k) => { const s = sch(ti), q = s.p[k]; return { ap: { ...ajoute(s, q ? pt(q[0], q[1], '✓') : ''), l: q ? q[2] + ' : ' + q[3] : '' } }; };
   /* Étapes reliées par des flèches */
   const boite = (x, y, l, h0, s, f = '#fff') => { const L = s.split('\n'); return r(x, y, l, h0, f, N, 2.5, 10) + L.map((a, i) => t(x + l / 2, y + h0 / 2 + 5 + (i - (L.length - 1) / 2) * 17, a, s === '?' ? 26 : l < 60 ? 10.5 : 13)).join(''); };
-  const suite = (ti, L, k = -1) => { const n = L.length, l = (304 - (n - 1) * 24) / n; return fig(ti, fond('#EEF2FF') + L.map((s, i) => boite(8 + i * (l + 24), 76, l, 64, i === k ? '?' : s, i === k ? '#FFE14D' : '#fff') + (i ? fl(8 + i * (l + 24) - 21, 108, 8 + i * (l + 24) - 3, 108) : '')).join('')); };
+  const bande = (ti, d) => fig(ti, teinte(fond('#F3F6FF')) + `<g transform="translate(0 -48)">${teinte(d)}</g>`, { h: 122, g: 1 });
+  const suite = (ti, L, k = -1) => { const n = L.length, l = (304 - (n - 1) * 24) / n; return bande(ti, L.map((s, i) => boite(8 + i * (l + 24), 76, l, 64, i === k ? '?' : s, i === k ? '#FFE14D' : '#fff') + (i ? fl(8 + i * (l + 24) - 21, 108, 8 + i * (l + 24) - 3, 108) : '')).join('')); };
   /* Ligne du temps : [année, texte, 1 si c'est la réponse] */
   const temps = (ti, L) => { const a = L[0][0], z = L[L.length - 1][0], X = y => 40 + (y - a) / (z - a) * 240; return fig(ti, fond('#FFF4E9') + p('M14 112H300', 'none', N, 4) + p('M296 104L308 112L296 120', 'none', N, 4) + L.map(([y, s, on], i) => { const x = X(y), haut = i % 2 === 0, W = s.split('\n'); return p(`M${x} ${haut ? 86 : 112}V${haut ? 112 : 138}`, 'none', G, 2) + c(x, 112, on ? 10 : 7, on ? '#FFE14D' : '#fff') + t(x, haut ? 78 : 156, y, 16, 'middle', on ? R : N) + W.map((w, j) => t(Math.min(Math.max(x, 52), 268), haut ? 60 - (W.length - 1 - j) * 15 : 174 + j * 15, w, 11.5)).join(''); }).join('')); };
   const ciel = f => fond('#DDEEFF') + p('M0 170H320V220H0z', f || '#BFDDA0', 'none', 0);
@@ -35,8 +39,9 @@ const IMQ = (() => {
     tri: p('M20 30H60L56 72H24z', '#FFD21F') + r(16, 22, 48, 9, '#D9A000') + bouteille(40, 2, .5) + p('M33 54a8 8 0 1 1 7 6M40 60l5-5M40 60l5 4', 'none', N, 2.5),
     poisson: p('M10 40Q30 18 54 38L72 24V56L54 42Q30 62 10 40z', '#FF8A3D') + c(24, 37, 3, N)
   });
+  for (const k of Object.keys(VIG)) VIG[k] = `<image href="img/d/v-${k}.webp" width="80" height="80"/>`;
   const vig = (k, x, y, z = 1) => `<g transform="translate(${x} ${y}) scale(${z})">${VIG[k]}</g>`;
-  const cycle = (ti, L, k) => fig(ti, fond('#F3F6FF') + L.map((v, i) => { const l = 304 / L.length, z = Math.min(.95, (l - 18) / 80), x = 8 + i * l; return r(x, 110 - 40 * z - 3, 80 * z + 6, 80 * z + 6, i === k ? '#FFE14D' : '#fff', N, 2, 8) + (i === k ? t(x + 40 * z + 3, 122, '?', 34) : vig(v, x + 3, 110 - 40 * z, z)) + (i ? fl(x - 12, 110, x - 2, 110, N, 2.5) : ''); }).join(''));
+  const cycle = (ti, L, k) => bande(ti, L.map((v, i) => { const l = 304 / L.length, z = Math.min(.95, (l - 18) / 80), x = 8 + i * l; return r(x, 110 - 40 * z - 3, 80 * z + 6, 80 * z + 6, i === k ? '#FFE14D' : '#fff', N, 2, 8) + (i === k ? t(x + 40 * z + 3, 122, '?', 34) : vig(v, x + 3, 110 - 40 * z, z)) + (i ? fl(x - 12, 110, x - 2, 110, N, 2.5) : ''); }).join(''));
   const eclair = (x, y) => p(`M${x} ${y}l-9 15h8l-4 14l14-19h-8l5-10z`, J, N, 2);
   const eolienne = (x, y, k = 1) => p(`M${x - 4 * k} ${y}L${x - 2 * k} ${y - 84 * k}h${4 * k}L${x + 4 * k} ${y}z`, '#fff') + [-90, 30, 150].map(a => { const q = a * Math.PI / 180; return p(`M${x} ${y - 86 * k}L${x + 42 * k * Math.cos(q)} ${y - 86 * k + 42 * k * Math.sin(q)}`, 'none', B, 6 * k); }).join('') + c(x, y - 86 * k, 5 * k, '#fff');
   const ampoule = (x, y, on) => c(x, y, 20, on ? '#FFF1A8' : '#E3E6F2', on ? '#D9A000' : N) + p(`M${x - 9} ${y + 6}L${x - 3} ${y - 6}L${x + 3} ${y + 5}L${x + 9} ${y - 7}`, 'none', on ? R : G, 2.5);
@@ -78,17 +83,21 @@ const IMQ = (() => {
     table: fig('S’abriter pendant un séisme', fond('#F6F4EE') + p('M0 186H320V220H0z', '#CDB79E', 'none', 0) + p('M60 92H260V108H60z', '#8C5A3C') + p('M72 108V186M248 108V186', 'none', '#8C5A3C', 12) + c(144, 142, 15, '#FFCBA8') + p('M152 156Q196 138 204 184H150z', B) + p('M152 166Q130 166 128 142', 'none', '#FFCBA8', 7) + s8([[88, 40], [150, 60], [226, 46]].map(a => r(a[0], a[1], 18, 14, '#B9AD94'))) + p('M30 30l8 18l-10 14l12 20M292 24l-10 18l12 14l-8 24', 'none', N, 2.5)),
     geothermie: fig('La chaleur du sous-sol', fond('#DDEEFF') + p('M0 92H320V150H0z', '#B98F5E', 'none', 0) + p('M0 150H320V220H0z', '#E4572E', 'none', 0) + r(112, 46, 84, 46, '#fff') + p('M104 46L154 18L204 46z', R) + p('M132 92V176', 'none', B, 8) + p('M176 92V176', 'none', R, 8) + p('M132 176H176', 'none', R, 8) + fl(106, 110, 106, 158, B) + fl(202, 158, 202, 110, R) + t(262, 190, 'roche chaude', 13, 'middle', '#fff')),
     plante: fig('Ce que prend une plante verte', fond('#E6F4FF') + p('M0 158H320V220H0z', '#B98F5E', 'none', 0) + soleil(44, 40, 16) + p('M160 190V74', 'none', V, 6) + p('M160 110Q112 104 108 70Q154 68 160 110zM160 92Q206 86 212 52Q164 50 160 92z', '#7CC48B') + p('M160 176L134 204M160 176L186 204', 'none', V, 3) + fl(68, 54, 104, 76, '#D9A000') + t(52, 92, 'lumière', 13) + fl(266, 84, 218, 74, G) + t(274, 104, 'CO₂ de l’air', 12) + fl(66, 196, 124, 196, B) + t(48, 184, 'eau, sels', 12)),
-    sanslapin: fig('Une chaîne alimentaire abîmée', sch('Une chaîne alimentaire').d + p('M126 98L198 180M198 98L126 180', 'none', R, 9)),
+    sanslapin: fig('Une chaîne alimentaire abîmée', '' + p('M126 98L198 180M198 98L126 180', 'none', R, 9)),
     plastique: fig('Le voyage d’un déchet plastique', fond('#E6F4FF') + p('M0 96Q90 84 150 150H320V220H0z', '#BFDDA0') + p('M40 92Q110 110 156 168L190 168Q140 96 70 88z', '#5B9BE8', 'none', 0) + p('M150 160Q235 146 320 160V220H150z', '#2F6FE0', 'none', 0) + bouteille(46, 46, .8) + bouteille(118, 92, .7) + bouteille(246, 138, .8) + fl(66, 74, 102, 98, R) + fl(140, 122, 204, 152, R)),
-    bonnet: fig('Un bonnet phrygien et une cocarde', fond('#F3F6FF') + p('M96 160Q84 84 140 56Q196 34 228 74Q214 92 192 88Q220 118 216 160z', R) + p('M88 156H226V178H88z', '#B72C14') + c(140, 126, 24, R) + c(140, 126, 16, '#fff') + c(140, 126, 8, B)),
+    bonnet: fig('Un bonnet phrygien et une cocarde', fond('#F3F6FF') + p('M96 160Q84 84 140 56Q196 34 228 74Q214 92 192 88Q220 118 216 160z', R) + p('M88 156H226V178H88z', '#D23A1E') + c(140, 126, 24, R) + c(140, 126, 16, '#fff') + c(140, 126, 8, B)),
     ages: fig('L’instruction obligatoire', fond('#FFF4E9') + p('M20 130H300', 'none', N, 4) + s8([4, 6, 8, 10, 12, 14, 16].map((a, i) => p(`M${36 + i * 41} 122V138`, 'none', N, 3) + t(36 + i * 41, 160, a, 15))) + p('M77 98H210', 'none', R, 12) + t(222, 104, '→ ?', 22, 'start', R) + t(160, 70, 'En 1882 : à partir de 6 ans', 14) + t(160, 186, 'âge en années', 12)),
     agesok: fig('L’instruction obligatoire', fond('#FFF4E9') + p('M20 130H300', 'none', N, 4) + s8([4, 6, 8, 10, 12, 14, 16].map((a, i) => p(`M${36 + i * 41} 122V138`, 'none', N, 3) + t(36 + i * 41, 160, a, 15))) + p('M77 98H220', 'none', R, 12) + t(148, 80, 'de 6 à 13 ans', 15) + t(160, 186, 'âge en années', 12)),
-    vote: fig('Des citoyens votent', sch('Du vote à la loi').d),
+    vote: fig('Des citoyens votent', ''),
     vapeur: suite('La machine à vapeur', ['charbon', 'feu', 'vapeur', 'la roue\ntourne'], 0), vapeurok: suite('La machine à vapeur', ['charbon', 'feu', 'vapeur', 'la roue\ntourne']),
     exode: fig('De la campagne vers la ville', fond('#EEF2FF') + p('M0 150H320V220H0z', '#BFDDA0', 'none', 0) + p('M16 150V112L44 90L72 112V150z', '#FFF4E9') + p('M10 114L44 86L78 114', 'none', R, 6) + arbre(96, 150, .8) + fl(118, 128, 182, 128, R, 5) + p('M200 150V100L216 88V100L232 88V100L248 88V150z', '#B9573A') + r(252, 64, 14, 86, '#8C3A22') + r(272, 104, 38, 46, '#E3C49A') + t(50, 182, 'campagne', 14) + t(254, 182, 'ville, usines', 14)),
     gazelle: suite('Qui mange qui ?', ['herbe', 'gazelle', 'lion'], -1),
     vieobjet: suite('La vie d’un objet', ['', 'fabriquer', 'utiliser', 'recycler'], 0), vieobjetok: suite('La vie d’un objet', ['extraire', 'fabriquer', 'utiliser', 'recycler'])
   });
+
+  const NOMS = { journuit: 'La Terre tourne sur elle-même', tailles: 'De grandes et de petites planètes', chaineok: 'Une chaîne alimentaire' };
+  for (const k of ['instruments', 'buee', 'sel', 'huile', 'roue', 'bus', 'velo2h', 'pomme', 'eolienne', 'eolienneok', 'fil', 'planche', 'luneok', 'pleine', 'sirene', 'phare', 'feu', 'cable', 'araignee', 'chauve', 'fossile', 'oiseau', 'levee', 'froid', 'eauou', 'frontale', 'journuit', 'tailles', 'table', 'geothermie', 'plante', 'sanslapin', 'exode', 'gazelle', 'chaineok']) FIG[k] = { t: NOMS[k] || FIG[k].t, ...dessin(k) };
+  FIG.vote = { t: 'Des citoyens votent', ...dessin('vote') };
 
   /* Nouveaux schémas pour les fiches et les jeux */
   const REP = [[1792, 1804, 'Première'], [1848, 1852, 'Deuxième'], [1870, 1940, 'Troisième'], [1946, 1958, 'Quatrième'], [1958, 2027, 'Cinquième']];
@@ -100,15 +109,19 @@ const IMQ = (() => {
   SCHEMAS.push(
     S('h-guerre1', 'Une tranchée en coupe', tranchee, [[30, 42, 'Barbelés', 'Ils empêchent l’ennemi d’approcher.'], [90, 42, 'Parapet', 'Des sacs de terre protègent des balles.'], [172, 70, 'Soldat (poilu)', 'Il surveille, debout sur une marche.'], [160, 184, 'Fond de la tranchée', 'Souvent dans la boue et le froid.'], [268, 170, 'Abri', 'On s’y cache pendant les bombardements.']], ['Pont-levis', 'Donjon']),
     S('h-democratie', 'Les cinq Républiques', republiques + liens, PR.map((a, i) => [a[0], a[1], REP[i][2] + ' République', ['De 1792 à 1804.', 'De 1848 à 1852.', 'De 1870 à 1940.', 'De 1946 à 1958.', 'Depuis 1958. C’est la nôtre.'][i]]), ['Sixième République']),
-    S('s-objets', 'Un vélo', velo, [[250, 66, 'Guidon', 'Il sert à diriger.'], [104, 68, 'Selle', 'Elle sert à s’asseoir.'], [188, 186, 'Pédalier', 'Il transmet la force des jambes.'], [180, 112, 'Cadre', 'Il porte toutes les pièces.'], [254, 110, 'Frein', 'Il sert à ralentir et à s’arrêter.'], [56, 196, 'Roue', 'Elle roule sur le sol.']], ['Moteur', 'Volant']),
+    S('s-objets', 'Un vélo', velo, [[250, 66, 'Guidon', 'Il sert à diriger.'], [104, 68, 'Selle', 'Elle sert à s’asseoir.'], [188, 186, 'Pédalier', 'Il transmet la force des jambes.'], [180, 112, 'Cadre', 'Il porte toutes les pièces.'], [254, 110, 'Chaîne', 'Elle relie le pédalier à la roue arrière.'], [56, 196, 'Roue', 'Elle roule sur le sol.']], ['Moteur', 'Volant']),
     S('s-cycle', 'Le cycle de vie du papillon', fond('#F3FBEF') + [['oeuf', 16, 22], ['chenille', 210, 22], ['chrysalide', 210, 122], ['papillon', 16, 122]].map(a => vig(a[0], a[1], a[2], 1.1)).join('') + fl(122, 66, 200, 66) + fl(256, 112, 256, 128) + fl(200, 166, 122, 166) + fl(60, 128, 60, 104), [[112, 40, 'Œuf', 'Il est pondu sur une feuille.'], [200, 40, 'Chenille', 'C’est la larve : elle mange et grandit.'], [200, 192, 'Chrysalide', 'La chenille s’y transforme.'], [112, 192, 'Papillon adulte', 'Il se reproduit et pond des œufs.']], ['Têtard', 'Plantule']),
     S('s-environnement', 'Le voyage d’un déchet plastique', FIG.plastique.d, [[24, 44, 'Déchet jeté', 'Le vent et la pluie l’emportent.'], [96, 138, 'Rivière', 'Elle l’entraîne vers la mer.'], [284, 186, 'Océan', 'Le plastique y reste très longtemps.']], ['Usine de tri', 'Nuage'])
   );
-  Object.assign(PIECES, { 'Une tranchée en coupe': [[28, 76], [92, 78], [134, 104], null, [266, 166]], 'Un vélo': [[210, 80], [130, 82], [156, 154], null, [224, 104], [74, 148]], 'Le cycle de vie du papillon': [[58, 64], [254, 64], [254, 166], [58, 168]] });
+  SCHEMAS.slice(-5).forEach(habille);
   const rep4 = { ...fig('Les Républiques', republiques + liens + PR.map((a, i) => pt(a[0], a[1], i < 4 ? ['I', 'II', 'III', 'IV'][i] : '?', i === 4)).join('')), l: 'Compte les Républiques sur la ligne du temps.' };
 
+  FIG.republiques = { ...fig('Les cinq Républiques', republiques + liens + PR.map((a, i) => pt(a[0], a[1], ['I', 'II', 'III', 'IV', 'V'][i], 0)).join('')) };
+  const spec = x => { const [m, k, n] = x.split(':'), T9 = Object.keys(IM).find(z => IM[z] === k); if (n != null) return m === 'av' ? vers(T9, +n) : apres(T9, +n); const g = FIG[k] || (T9 && sch(T9)); if (!g) throw Error(x); return { [m]: g }; };
   const F = (av, ap) => ({ ...(av && { av: FIG[av] }), ...(ap && { ap: FIG[ap] }) }), T = (ti, L) => ({ ap: temps(ti, L) });
+  const plusQ = {}; for (const c of Object.values(CH)) c.qcm.forEach((q, i) => { if (q.im) plusQ[c.id + ':' + i] = spec(q.im); });
   return {
+    ...plusQ,
     's-matiere:0': vers('Les changements d’état de l’eau', 0), 's-matiere:1': apres('Les changements d’état de l’eau'), 's-matiere:2': F('instruments'), 's-matiere:3': F(0, 'buee'),
     's-melanges:0': F(0, 'sel'), 's-melanges:1': F('huile'), 's-melanges:2': F('masse'), 's-melanges:3': apres('Filtrer de l’eau boueuse', 1),
     's-mouvement:0': F('roue'), 's-mouvement:1': F('bus'), 's-mouvement:2': F('velo2h'), 's-mouvement:3': F('pomme'),
@@ -125,7 +138,7 @@ const IMQ = (() => {
     's-espace:0': vers('Le Soleil et les quatre premières planètes', 3), 's-espace:1': vers('Le Soleil et les quatre premières planètes', 0, 'Le Soleil est au point « ? ».'), 's-espace:2': F('journuit'), 's-espace:3': F('tailles'),
     's-meteo:0': vers('Une petite station météo', 2), 's-meteo:2': vers('Une petite station météo', 1, 'Le pluviomètre est au point « ? ».'),
     's-volcans:0': vers('Un volcan en coupe', 3), 's-volcans:1': apres('Un volcan en coupe', 3), 's-volcans:2': F(0, 'table'), 's-volcans:3': F(0, 'geothermie'),
-    's-ecosysteme:0': apres('Une chaîne alimentaire'), 's-ecosysteme:1': F(0, 'plante'), 's-ecosysteme:2': F('gazelle'), 's-ecosysteme:3': F('sanslapin'),
+    's-ecosysteme:0': F(0, 'chaineok'), 's-ecosysteme:1': F(0, 'plante'), 's-ecosysteme:2': F('gazelle'), 's-ecosysteme:3': F('sanslapin'),
     's-environnement:3': apres('Le voyage d’un déchet plastique', 2),
     'h-republique:0': T('Sur la frise', [[1789, 'Révolution'], [1792, 'Première\nRépublique', 1], [1804, 'Napoléon\nempereur']]), 'h-republique:1': T('Sur la frise', [[1792, 'Première\nRépublique'], [1848, 'Abolition de\nl’esclavage', 1], [1870, 'Troisième\nRépublique']]), 'h-republique:2': T('Sur la frise', [[1848, 'Tous les\nhommes votent', 1], [1944, 'Droit de vote\ndes femmes']]), 'h-republique:3': { ap: { ...FIG.bonnet, l: 'Marianne porte souvent un bonnet phrygien, avec une cocarde.' } },
     'h-ecole:1': F('ages', 'agesok'), 'h-ecole:2': T('Sur la frise', [[1881, 'École\ngratuite', 1], [1882, 'École laïque et\nobligatoire']]),

@@ -97,7 +97,7 @@ function lance(id, mode) {
 }
 const nivDe = t => S.niv[t]?.l || 1;
 const qMaths = (t, avant) => { let q, n = 0; do { const k = t === 'mix' ? pris(Object.keys(THEMES)) : t; q = gen(k, nivDe(k)); } while (avant.includes(q.t) && ++n < 20); return { ty: 'maths', ...q }; };
-const lanceMaths = t => { ses = { k: 'ma', mode: t, q: [qMaths(t, [])], n: 10, i: 0, res: [], val: '' }; montre(); };
+const lanceMaths = t => { ses = { k: 'ma', ...(Object.hasOwn(THEMES_FR, t) && { cl: 'fr' }), mode: t, q: [qMaths(t, [])], n: 10, i: 0, res: [], val: '' }; montre(); };
 const Q = () => ses.q[ses.i];
 function lire(lent) {
   const q = Q(); if (!q) return; const w = q.w;

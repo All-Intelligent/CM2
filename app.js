@@ -49,7 +49,7 @@ let tts = null, voix = [];
 window.claude?.use?.('tts').then(t => { tts = t; if (vue === 'listes' && !brouillon) dessine(); }).catch(() => {});
 const synth = window.speechSynthesis, charge = () => { voix = synth?.getVoices() || []; }; charge(); synth?.addEventListener?.('voiceschanged', charge);
 const LANG = { en: ['en-GB', 'en'], fr: ['fr-FR', 'fr'] };
-const voixDe = l => voix.find(v => v.lang.replace('_', '-') === LANG[l][0]) || voix.find(v => v.lang.startsWith(l));
+const voixDe = l => { const L = voixPour(l); return L.find(v => v.voiceURI === S.vx?.[l]) || L[0]; };
 const aVoix = () => !!tts || voix.length > 0;
 let tour = 0;
 const appareil = (txt, l, v) => new Promise((ok, non) => { if (!synth || !voixDe(l)) return non(); synth.cancel(); const u = new SpeechSynthesisUtterance(txt); u.voice = voixDe(l); u.lang = u.voice.lang; u.rate = v; u.onend = ok; u.onerror = non; synth.speak(u); });
@@ -164,9 +164,9 @@ const V = {
       ${erreur ? `<p class="av" role="alert">${h(erreur)}</p>` : ''}
       <p class="info">Claude lit la photo ou le texte, même écrit à la main, avec le compte ouvert ici. À faire par un adulte. Évitez les photos où figurent un nom ou un visage. Vous relisez la liste avant de l’enregistrer.</p></section>
       <section class="card"><h2>Mes listes</h2>${L.length ? L.map(l => `<div class="row"><span class="g"><b>${h(l.t)}</b><br><span class="info">${NOM[l.k]}, ${l.mots.length} mots. ${h(semTxt(l))}</span></span><button class="lien" data-a="modif" data-id="${h(l.id)}">Modifier</button></div>`).join('') : '<p class="info">Pas encore de liste ajoutée.</p>'}
-</section>${carteEnvoi()}
-      <section class="card"><h2>Voix</h2><p class="info">${tts ? 'Voix de Claude disponible.' : 'Voix de Claude non disponible ici.'} ${voix.length ? `Voix de l’appareil : ${voixDe('fr') ? 'français' : 'pas de français'}, ${voixDe('en') ? 'anglais' : 'pas d’anglais'}.` : 'Pas de voix sur cet appareil.'}</p>
-      <label for="choixvoix">Voix utilisée en premier</label><select id="choixvoix"><option value="auto">Claude</option><option value="appareil" ${S.voix === 'appareil' ? 'selected' : ''}>Appareil</option></select>
+</section>${carteEnvoi()}<button class="btn gris" data-v="aide">Aide et visite guidée</button>
+      <section class="card"><h2>Voix</h2><p class="info">${tts ? 'Voix de Claude disponible.' : 'Voix de Claude non disponible ici.'} </p>
+      <label for="choixvoix">Voix utilisée en premier</label><select id="choixvoix"><option value="auto">Claude</option><option value="appareil" ${S.voix === 'appareil' ? 'selected' : ''}>Appareil (Google, Apple…), sans compte</option></select>${blocVoix()}
       <label class="chk" style="font-size:17px"><input type="checkbox" id="lent" ${S.lent ? 'checked' : ''}> Parler plus lentement</label><label class="chk" style="font-size:17px"><input type="checkbox" id="devine" ${S.devine ? 'checked' : ''}> « Claude devine » dans le jeu de dessin, avec un adulte</label>
       <div class="row"><button class="btn gris" data-a="test" data-k="fr">Essayer en français</button><button class="btn gris" data-a="test" data-k="en">Essayer en anglais</button></div>${AV}</section></main>`;
   }
@@ -231,10 +231,10 @@ function fin() {
   return hero(ses.cl || ses.k, !sc ? 'C’est vu !' : b ? `Belle série${MOI.p ? ', ' + h(MOI.p) : ''} !` : 'Série finie', sc ? `${ok} bonne${ok > 1 ? 's' : ''} réponse${ok > 1 ? 's' : ''} sur ${n}` : 'Tu peux maintenant t’entraîner.', b || !sc ? 'bravo' : 'ecrit') + `<main class="${ses.cl || ses.k}">${rate.length ? `<section class="card"><h2>À revoir</h2>${rate.map(m => `<p class="mot" style="font-size:22px">${h(m)}</p>`).join('')}</section>` : ''}<button class="btn" data-a="encore">${ses.mode === 'decouvre' ? 'M’entraîner' : 'Encore une série'}</button><button class="btn gris" data-a="stop">Terminer</button></main>`;
 }
 const IC = { cours: 'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4', accueil: 'M4 11l8-7 8 7v9H4z', matieres: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11', anglais: 'M4 5h16v11H11l-5 4v-4H4z', jeux: 'M9 4a2 2 0 0 1 4 0v2h5v5h-2a2 2 0 0 0 0 4h2v5H6v-5H4a2 2 0 0 1 0-4h2V6h3z', listes: 'M8 6h12M8 12h12M8 18h12M4 6h0M4 12h0M4 18h0' }, NV = { accueil: 'Accueil', matieres: 'Matières', cours: 'Perso', jeux: 'Jeux', listes: 'Parents' };
-const ONGLET = { anglais: 'cours', dictee: 'cours', coursplus: 'cours', envoi: 'listes', recu: 'accueil', methodes: 'matieres', methode: 'matieres', videos: 'matieres', moi: 'accueil', matiere: 'matieres', chapitre: 'matieres', frise: 'matieres', controle: 'accueil' };
+const ONGLET = { anglais: 'cours', dictee: 'cours', coursplus: 'cours', envoi: 'listes', recu: 'accueil', methodes: 'matieres', methode: 'matieres', videos: 'matieres', moi: 'accueil', aide: 'accueil', tuto: 'accueil', matiere: 'matieres', chapitre: 'matieres', frise: 'matieres', controle: 'accueil' };
 function dessine() {
   if (!V.accueil) return;
-  const jeu = !!ses || !!J || (vue === 'listes' && !!brouillon) || vue === 'controle' || ['moi', 'coursplus', 'envoi', 'recu'].includes(vue); app.className = jeu ? 'jeu' : ''; app.innerHTML = ses ? serie() : J ? jeuVue() : V[vue](arg);
+  const jeu = !!ses || !!J || (vue === 'listes' && !!brouillon) || vue === 'controle' || ['moi', 'tuto', 'coursplus', 'envoi', 'recu'].includes(vue); app.className = jeu ? 'jeu' : ''; app.innerHTML = ses ? serie() : J ? jeuVue() : V[vue](arg);
   $('#nav').hidden = jeu; $('#nav').innerHTML = Object.entries(NV).map(([k, t]) => `<button data-v="${k}" ${(vue === 'chapitre' && CH[arg]?.perso ? 'cours' : ONGLET[vue] || vue) === k ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>${t}</button>`).join('');
   apresDessin();
 }

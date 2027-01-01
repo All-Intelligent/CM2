@@ -37,7 +37,7 @@ async function relie() {
   } catch {}
 }
 const listes = k => [...Object.values(S.listes), ...EXEMPLES.filter(l => !S.masq[l.id] && !S.listes[l.id])].filter(l => !k || l.k === k).sort((a, b) => (b.cree || 0) - (a.cree || 0));
-const trouve = id => listes().find(l => l.id === id);
+const trouve = id => /^rev-(en|di)$/.test(id) ? listeRev(id.slice(4)) : listes().find(l => l.id === id);
 const cle = (k, m) => k + ':' + m.toLowerCase();
 const P = (k, m) => S.prog[cle(k, m)] || { b: 0, n: 0 };
 const du = (k, w) => { const p = P(k, w.m); return !p.n || p.d <= jour(); };
@@ -93,7 +93,7 @@ function question(l, mode, w) {
 function lance(id, mode) {
   let l = trouve(id), m0 = mode; if (!l) return; if (mode === 'texte') return lanceTexte(l);
   if (mode === 'cousins') { l = { ...l, mots: l.mots.filter(w => w.bo && w.bt).map(w => ({ m: w.bo, tr: w.bt })) }; mode = 'sens'; }
-  if (mode === 'cahier') { ses = { k: 'di', mode, id, q: mel(l.mots).map(w => ({ ty: 'cahier', w })), i: 0, res: [], val: '' }; montre(); return lire(); }
+  if (mode === 'cahier') { ses = { k: 'di', mode, id, q: mel(l.mots).slice(0, /^rev-/.test(id) ? 15 : 60).map(w => ({ ty: 'cahier', w })), i: 0, res: [], val: '' }; montre(); return lire(); }
   const m = mel(l.mots).sort((a, b) => (du(l.k, b) - du(l.k, a)) || P(l.k, a.m).b - P(l.k, b.m).b).slice(0, 10);
   ses = { k: l.k, mode: m0, id, q: m.map(w => question(l, mode, w)), i: 0, res: [], val: '' }; montre(); lire();
 }
@@ -173,12 +173,13 @@ const V = {
 };
 const MODES = { en: [['sens', 'Comprendre', 'Sens et définition'], ['ecrire', 'Écrire', 'Du français à l’anglais'], ['cousins', 'Mots cousins', 'Ring, earring…'], ['dire', 'Prononcer', 'Au micro']], di: [['cahier', 'Sur mon cahier', 'Dictée à l’oral']] };
 function mots(k) {
-  const L = listes(k);
-  return hero(k, 'Mes mots de la semaine', k === 'en' ? 'En anglais : écoute, comprends, écris.' : 'En dictée : écoute bien, puis écris.', k === 'en' ? 'anglais' : 'ecrit') + `<main class="${k}"><button class="lien" style="align-self:flex-start;margin:-10px 0" data-v="cours">← Révision perso</button><div class="seg">${[['anglais', 'Anglais'], ['dictee', 'Dictée']].map(x => `<button data-v="${x[0]}" ${(x[0] === 'anglais') === (k === 'en') ? 'aria-current="page"' : ''}>${x[1]}</button>`).join('')}</div>${parSemaine(L).map(([ti, G9, passe]) => { const C9 = G9.map(l => {
+  const L = listes(k), carteL = (l, tete) => {
     const n = l.mots.length, su = l.mots.filter(w => P(k, w.m).b >= 3).length, vu = l.mots.filter(w => P(k, w.m).n && P(k, w.m).b < 3).length;
-    return `<section class="card"><div>${l.ns ? `<p class="ns">${h(ecole(l))}</p>` : ''}<h2>${h(l.t)}</h2><p class="info">${l.ex || ''}${su} mot${su > 1 ? 's' : ''} sur ${n} bien retenu${su > 1 ? 's' : ''}</p></div><div class="jauge"><i style="width:${su / n * 100}%"></i><i style="width:${vu / n * 100}%"></i></div>
+    return `<section class="card">${tete || ''}<div>${l.ns ? `<p class="ns">${h(ecole(l))}</p>` : ''}<h2>${h(l.t)}</h2><p class="info">${l.ex || ''}${su} mot${su > 1 ? 's' : ''} sur ${n} bien retenu${su > 1 ? 's' : ''}</p></div><div class="jauge"><i style="width:${su / n * 100}%"></i><i style="width:${vu / n * 100}%"></i></div>
       <button class="mat" data-a="go" data-id="${h(l.id)}" data-m="mix"><span><b>S’entraîner</b><small>${k === 'en' ? 'Du plus facile au plus dur' : 'J’écoute et j’écris'}</small></span></button>
-      <div class="chips"><button class="chip" data-a="go" data-id="${h(l.id)}" data-m="decouvre"><b>Découvrir</b><small>${k === 'en' ? 'Voir et écouter les mots' : 'Photographier le mot'}</small></button><button class="chip" data-a="go" data-id="${h(l.id)}" data-m="lettres"><b>Lettres manquantes</b><small>${k === 'en' ? 'fl*w*r, flower' : 'lo*g*emp*, longtemps'}</small></button>${texteDe(l) ? `<button class="chip" data-a="go" data-id="${h(l.id)}" data-m="texte"><b>${texteDe(l)[1] ? 'Texte à trous' : 'Phrases à trous'}</b><small>Écrire les mots au bon endroit</small></button>` : ''}${MODES[k].filter(m => (m[0] !== 'dire' || !sansMicro) && (m[0] !== 'cousins' || l.mots.filter(w => w.bo && w.bt).length > 2)).map(m => `<button class="chip" data-a="go" data-id="${h(l.id)}" data-m="${m[0]}"><b>${m[1]}</b><small>${m[2]}</small></button>`).join('')}</div></section>`; }).join(''); return passe ? `<details class="sempa"><summary>${ti}<small>${G9.reduce((n, l) => n + l.mots.length, 0)} mots</small></summary>${C9}</details>` : (ti ? `<h2>${ti}</h2>` : '') + C9; }).join('')}
+      <div class="chips"><button class="chip" data-a="go" data-id="${h(l.id)}" data-m="decouvre"><b>Découvrir</b><small>${k === 'en' ? 'Voir et écouter les mots' : 'Photographier le mot'}</small></button><button class="chip" data-a="go" data-id="${h(l.id)}" data-m="lettres"><b>Lettres manquantes</b><small>${k === 'en' ? 'fl*w*r, flower' : 'lo*g*emp*, longtemps'}</small></button>${texteDe(l) ? `<button class="chip" data-a="go" data-id="${h(l.id)}" data-m="texte"><b>${texteDe(l)[1] ? 'Texte à trous' : 'Phrases à trous'}</b><small>Écrire les mots au bon endroit</small></button>` : ''}${MODES[k].filter(m => (m[0] !== 'dire' || !sansMicro) && (m[0] !== 'cousins' || l.mots.filter(w => w.bo && w.bt).length > 2)).map(m => `<button class="chip" data-a="go" data-id="${h(l.id)}" data-m="${m[0]}"><b>${m[1]}</b><small>${m[2]}</small></button>`).join('')}</div></section>`;
+  };
+  return hero(k, 'Mes mots de la semaine', k === 'en' ? 'En anglais : écoute, comprends, écris.' : 'En dictée : écoute bien, puis écris.', k === 'en' ? 'anglais' : 'ecrit') + `<main class="${k}"><button class="lien" style="align-self:flex-start;margin:-10px 0" data-v="cours">← Révision perso</button><div class="seg">${[['anglais', 'Anglais'], ['dictee', 'Dictée']].map(x => `<button data-v="${x[0]}" ${(x[0] === 'anglais') === (k === 'en') ? 'aria-current="page"' : ''}>${x[1]}</button>`).join('')}</div>${carteRev(k, carteL)}${parSemaine(L).map(([ti, G9, passe]) => { const C9 = G9.map(l => carteL(l)).join(''); return passe ? `<details class="sempa"><summary>${ti}<small>${G9.reduce((n, l) => n + l.mots.length, 0)} mots</small></summary>${C9}</details>` : (ti ? `<h2>${ti}</h2>` : '') + C9; }).join('')}
     <button class="btn gris" data-a="ajout" data-k="${k}">${ENFANT ? 'Ajouter des mots' : 'Ajouter une liste'}</button></main>`;
 }
 function editeur() {

@@ -15,7 +15,7 @@ const enCours = k => { const L = listes(k), c = L.filter(l => l.s === lundi()); 
 function parSemaine(L) { /* [titre, listes, passé] */
   const s = lundi(), G = [['Cette semaine', L.filter(l => l.s === s)]];
   for (const x of [...new Set(L.filter(l => semOk(l.s) && l.s > s).map(l => l.s))].sort()) G.push([semNom(x), L.filter(l => l.s === x)]);
-  G.push(['', ordreNs(L.filter(l => !semOk(l.s)))]); for (const x of [...new Set(L.filter(l => semOk(l.s) && l.s < s).map(l => l.s))].sort().reverse()) G.push([semNom(x), L.filter(l => l.s === x), 1]);
+  G.push(['', L.filter(l => !semOk(l.s) && !l.ns)], ['Par numéro de semaine', ordreNs(L.filter(l => !semOk(l.s) && l.ns)), 1]); for (const x of [...new Set(L.filter(l => semOk(l.s) && l.s < s).map(l => l.s))].sort().reverse()) G.push([semNom(x), L.filter(l => l.s === x), 1]);
   return G.filter(g => g[1].length);
 }
 
@@ -36,7 +36,7 @@ const TXT0 = {
   'ex-di': 'C’est la fête du village, un grand [événement] ! Nous avons attendu [longtemps] devant la [bibliothèque]. Il y avait déjà [plusieurs] musiciens. La maire est venue [accueillir] les enfants. Ils ont [aussitôt] cessé de parler. « Lire aide à [développer] l’imagination », a-t-elle dit. Comme [toujours], mon petit frère riait.' };
 const memeMot = (k, a, b) => k === 'en' ? netEn(a) === netEn(b) : net(a).toLowerCase() === net(b).toLowerCase();
 const ech = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const phrasesDe = l => l.mots.map(w => { const p = l.k === 'en' ? w.ex : w.ph, m = l.k === 'en' ? netEn(w.m) : net(w.m); return p && m ? [p, net(p).replace(new RegExp('(^|[^\\p{L}])(' + ech(m) + ')(?![\\p{L}])', 'iu'), '$1[$2]')] : null; }).filter(x => x && /\[/.test(x[1])).map(x => x[1]).join(' ');
+const phrasesDe = l => (/^rev-/.test(l.id) ? mel(l.mots) : l.mots).map(w => { const p = l.k === 'en' ? w.ex : w.ph, m = l.k === 'en' ? netEn(w.m) : net(w.m); return p && m ? [p, net(p).replace(new RegExp('(^|[^\\p{L}])(' + ech(m) + ')(?![\\p{L}])', 'iu'), '$1[$2]')] : null; }).filter(x => x && /\[/.test(x[1])).slice(0, 12).map(x => x[1]).join(' ');
 /* Découpe un texte en morceaux : chaîne, ou {w mot}. Un mot entre crochets absent de la liste redevient du texte. */
 const coupeTxt = (l, s) => { const vu = new Set(); return String(s || '').split(/(\[[^\[\]]+\])/).filter(Boolean).map(x => { if (!/^\[.+\]$/.test(x)) return x; const c = x.slice(1, -1), w = l.mots.find(y => memeMot(l.k, y.m, c)); if (!w || vu.has(w.m)) return c; vu.add(w.m); return { w, c }; }); };
 const nbTrous = (l, s) => coupeTxt(l, s).filter(x => x.w).length;
@@ -68,3 +68,31 @@ Object.assign(A, {
 });
 document.addEventListener('input', e => { if (brouillon && e.target.id === 'txt') brouillon.txt = e.target.value; if (brouillon && e.target.id === 'ns') brouillon.ns = e.target.value; });
 document.addEventListener('change', e => { if (!brouillon) return; if (e.target.id === 'sem') brouillon.s = e.target.value; if (e.target.id === 'txt') setTimeout(dessine, 150); });
+
+/* ---------- Révision par numéros de semaine : la dernière, plusieurs, ou toutes ---------- */
+const numeros = k => [...new Set(ordreNs(listes(k).filter(l => l.ns)).map(l => l.ns))]; /* du plus grand au plus petit */
+const revDe = k => { const r = S.rev?.[k] || {}, N9 = numeros(k); return { m: ['der', 'plus', 'tout'].includes(r.m) ? r.m : 'der', ns: (r.ns || []).filter(n => N9.includes(n)) }; };
+const gardeRev = (k, r) => { S.rev = { ...S.rev, [k]: r }; local(); };
+/* « 12, 14 à 16 » ou « P3 S2 ; P3 S3 » : rend les numéros connus et ceux qui n'existent pas. */
+function lisNumeros(k, txt) {
+  const N9 = numeros(k), ok = new Set(), non = []; let T9 = net(txt).split(/\s*[,;+]\s*|\s+et\s+/i).filter(Boolean).flatMap(x => /^\d+(\s+\d+)+$/.test(x) ? x.split(/\s+/) : [x]);
+  for (const x of T9) { const p = netNs(x), g = p.match(/^(\d+)\s*(?:-|–|à|a)\s*(\d+)$/i), t = g ? N9.filter(n => /^\d+$/.test(n) && +n >= Math.min(g[1], g[2]) && +n <= Math.max(g[1], g[2])) : N9.filter(n => n.toLowerCase() === p.toLowerCase() || (/^\d+$/.test(n) && /^\d+$/.test(p) && +n === +p)); t.length ? t.forEach(n => ok.add(n)) : non.push(x); }
+  return { ns: N9.filter(n => ok.has(n)), non };
+}
+function listeRev(k) {
+  const r = revDe(k), N9 = r.m === 'der' ? numeros(k).slice(0, 1) : r.ns, L = r.m === 'tout' ? listes(k) : listes(k).filter(l => N9.includes(l.ns)), vu = new Set(), M = L.flatMap(l => l.mots).filter(w => !vu.has(cle(k, w.m)) && vu.add(cle(k, w.m)));
+  if (!M.length) return null; const X = L.map(l => l.txt || TXT0[l.id]).filter(x => x && nbTrous({ k, mots: M }, x) > 1);
+  return { id: 'rev-' + k, k, t: r.m === 'tout' ? 'Toutes les semaines' : N9.length > 1 ? 'Semaines ' + N9.slice().reverse().join(', ') : /^\d/.test(N9[0]) ? 'Semaine ' + N9[0] : N9[0], mots: M, ...(X.length && { txt: pris(X) }) };
+}
+let revErr = '';
+function carteRev(k, carteL) {
+  const N9 = numeros(k); if (!N9.length) return ''; const r = revDe(k), l = listeRev(k);
+  const tete = `<h2>Je choisis mes semaines</h2><div class="seg" style="grid-template-columns:repeat(3,1fr)">${[['der', 'La dernière'], ['plus', 'Plusieurs'], ['tout', 'Toutes']].map(([m, t]) => `<button data-a="rev" data-k="${k}" data-r="${m}" ${r.m === m ? 'aria-current="true"' : ''}>${t}</button>`).join('')}</div>${r.m === 'plus' ? `<label for="revtxt">Numéros à réviser</label><input type="text" id="revtxt" data-k="${k}" autocomplete="off" value="${h(r.ns.slice().reverse().join(', '))}" placeholder="12, 14 à 16"><p class="info">Écris les numéros, ou touche-les :</p><div class="nums">${N9.slice().reverse().map(n => `<button data-a="revn" data-k="${k}" data-n="${h(n)}" aria-pressed="${r.ns.includes(n)}">${h(n)}</button>`).join('')}</div>${revErr ? `<p class="av" role="status">${h(revErr)}</p>` : ''}` : ''}`;
+  return l ? carteL(l, tete) : `<section class="card">${tete}<p class="info">Choisis au moins un numéro.</p></section>`;
+}
+Object.assign(A, {
+  rev(d) { revErr = ''; gardeRev(d.k, { ...revDe(d.k), m: d.r }); dessine(); },
+  revn(d) { const r = revDe(d.k); revErr = ''; r.ns = r.ns.includes(d.n) ? r.ns.filter(n => n !== d.n) : [...r.ns, d.n]; r.ns = numeros(d.k).filter(n => r.ns.includes(n)); gardeRev(d.k, r); dessine(); }
+});
+document.addEventListener('change', e => { const t = e.target; if (t.id !== 'revtxt') return; const k = t.dataset.k, r = lisNumeros(k, t.value); revErr = r.non.length ? `Pas de liste pour : ${r.non.join(', ')}.` : ''; gardeRev(k, { m: 'plus', ns: r.ns }); setTimeout(() => { if (!ses && !J && ['anglais', 'dictee'].includes(vue)) dessine(); }, 150); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'revtxt') e.target.blur(); });

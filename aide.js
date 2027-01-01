@@ -6,7 +6,7 @@ const TUTO = {
     ['anglais', 'Mes mots', 'Dans « Perso », apprends tes mots d’anglais et de dictée. Écoute, complète les lettres, puis écris-les dans une histoire.', 'dictee'],
     ['maths', 'Ma semaine', 'Sur l’accueil, ajoute tes prochains contrôles. L’appli compte les jours et ouvre le bon chapitre.', 'accueil'],
     ['manette', 'Les jeux', 'Partage des poissons, colorie des pizzas, range la frise… On révise aussi en jouant.', 'jeux'],
-    ['globe', 'Mes progrès', 'Le radar montre ce que tu sais bien et ce qu’il faut revoir. Pour changer d’onglet, glisse le doigt vers la gauche ou la droite.', 'progres'],
+    ['diplome', 'Mes progrès', 'Le radar montre ce que tu sais bien et ce qu’il faut revoir. Pour changer d’onglet, glisse le doigt vers la gauche ou la droite.', 'progres'],
     ['emc', 'Prêt(e) pour le collège ?', 'Quand tu te sens prêt(e), lance le grand quiz de l’accueil. Il te dit ce qui est su et ce qu’il faut revoir.'],
     ['assise', 'C’est parti !', 'Un peu chaque jour suffit : dix minutes, c’est déjà très bien. L’aide est toujours en bas de l’accueil.']
   ],

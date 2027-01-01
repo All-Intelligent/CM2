@@ -2,14 +2,20 @@
 const lundi = (n = 0) => { const d = new Date(); return plus(n * 7 - (d.getDay() + 6) % 7); };
 const semOk = s => /^\d{4}-\d\d-\d\d$/.test(s || '');
 const semNom = s => !semOk(s) ? 'Sans semaine' : s === lundi() ? 'Cette semaine' : s === lundi(1) ? 'La semaine prochaine' : 'Semaine du ' + dateDe(s).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', ...(s.slice(0, 4) !== lundi().slice(0, 4) && { year: 'numeric' }) });
+/* Numéro donné par l'école (« 12 », « P3 S2 »), indépendant du calendrier. */
+const netNs = x => net(typeof x === 'number' ? String(x) : typeof x === 'string' ? x : '').replace(/^(semaine|sem\.?|s)\s*(?:n[°o]\s*)?(?=\d)/i, '').slice(0, 12);
+const ecole = l => !l.ns ? '' : /^\d/.test(l.ns) ? 'Semaine ' + l.ns + ' de l’école' : 'École : ' + l.ns;
+const semTxt = l => [ecole(l), semOk(l.s) && semNom(l.s)].filter(Boolean).join(', ') || 'Sans semaine';
+const champNs = b => `<label for="ns">Numéro de semaine de l’école</label><input type="text" id="ns" maxlength="12" autocomplete="off" value="${h(b.ns || '')}" placeholder="12, ou P3 S2"><p class="info">Le numéro écrit par l’école. Il peut être différent du calendrier.</p>`;
+const ordreNs = L => L.slice().sort((a, b) => (b.ns ? 1 : 0) - (a.ns ? 1 : 0) || String(b.ns || '').localeCompare(String(a.ns || ''), 'fr', { numeric: true }));
 const semDefaut = () => lundi([5, 6, 0].includes(new Date().getDay()) ? 1 : 0); /* du vendredi au dimanche, on prépare la semaine suivante */
-const semChoix = s => { const L = Array.from({ length: 21 }, (_, i) => lundi(i - 8)); if (semOk(s) && !L.includes(s)) L.unshift(s); return `<label for="sem">Semaine</label><select id="sem"><option value="">Sans semaine</option>${L.map(x => `<option value="${x}" ${x === s ? 'selected' : ''}>${semNom(x)}${[lundi(), lundi(1)].includes(x) ? ' (' + dateDe(x).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + ')' : ''}</option>`).join('')}</select>`; };
+const semChoix = s => { const L = Array.from({ length: 21 }, (_, i) => lundi(i - 8)); if (semOk(s) && !L.includes(s)) L.unshift(s); return `<label for="sem">À apprendre quand ?</label><select id="sem"><option value="">Sans semaine</option>${L.map(x => `<option value="${x}" ${x === s ? 'selected' : ''}>${semNom(x)}${[lundi(), lundi(1)].includes(x) ? ' (' + dateDe(x).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + ')' : ''}</option>`).join('')}</select>`; };
 /* Listes à travailler : celles de la semaine s'il y en a, sinon toutes. */
 const enCours = k => { const L = listes(k), c = L.filter(l => l.s === lundi()); return c.length ? c : L; };
 function parSemaine(L) { /* [titre, listes, passé] */
   const s = lundi(), G = [['Cette semaine', L.filter(l => l.s === s)]];
   for (const x of [...new Set(L.filter(l => semOk(l.s) && l.s > s).map(l => l.s))].sort()) G.push([semNom(x), L.filter(l => l.s === x)]);
-  G.push(['', L.filter(l => !semOk(l.s))]); for (const x of [...new Set(L.filter(l => semOk(l.s) && l.s < s).map(l => l.s))].sort().reverse()) G.push([semNom(x), L.filter(l => l.s === x), 1]);
+  G.push(['', ordreNs(L.filter(l => !semOk(l.s)))]); for (const x of [...new Set(L.filter(l => semOk(l.s) && l.s < s).map(l => l.s))].sort().reverse()) G.push([semNom(x), L.filter(l => l.s === x), 1]);
   return G.filter(g => g[1].length);
 }
 
@@ -60,5 +66,5 @@ Object.assign(A, {
     b.att = 0; if (brouillon === b) dessine();
   }
 });
-document.addEventListener('input', e => { if (brouillon && e.target.id === 'txt') brouillon.txt = e.target.value; });
+document.addEventListener('input', e => { if (brouillon && e.target.id === 'txt') brouillon.txt = e.target.value; if (brouillon && e.target.id === 'ns') brouillon.ns = e.target.value; });
 document.addEventListener('change', e => { if (!brouillon) return; if (e.target.id === 'sem') brouillon.s = e.target.value; if (e.target.id === 'txt') setTimeout(dessine, 150); });

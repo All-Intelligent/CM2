@@ -59,7 +59,19 @@ if (ENFANT) {
     <section class="card"><h2>Mes listes et mes cours</h2>${listes().map(l => `<div class="row"><span class="g"><b>${h(l.t)}</b><br><span class="info">${NOM[l.k]}, ${l.mots.length} mots. ${h(semTxt(l))}</span></span><button class="lien" data-a="modif" data-id="${h(l.id)}">Modifier</button></div>`).join('')}${mesCours().map(c => `<div class="row"><span class="g"><b>${h(c.t)}</b><br><span class="info">Cours, ${MAT[c.mat]}</span></span><button class="lien" data-a="otecours" data-id="${h(c.id)}">${env?.sur === c.id ? 'Confirmer' : 'Retirer'}</button></div>`).join('')}</section>
     <section class="card"><h2>Voix</h2>${blocVoix()}<label class="chk" style="font-size:17px"><input type="checkbox" id="lent" ${S.lent ? 'checked' : ''}> Parler plus lentement</label><div class="row"><button class="btn gris" data-a="test" data-k="fr">Essayer en français</button><button class="btn gris" data-a="test" data-k="en">Essayer en anglais</button></div>${AV}</section>
     ${Reco ? `<section class="card"><h2>Micro</h2><label class="chk" style="font-size:17px"><input type="checkbox" id="micro" ${S.micro ? 'checked' : ''}> Répondre à la voix, et exercice « Prononcer »</label><p class="info">Demande d’abord à tes parents : le navigateur peut envoyer ta voix à son éditeur pour la comprendre. L’appli ne l’enregistre pas.</p></section>` : ''}
-    <button class="btn gris" data-v="aide">Aide et visite guidée</button><section class="card"><h2>Mes données</h2><p class="info">Tes progrès restent sur cet appareil. Si tu effaces les données du navigateur, ils disparaissent.</p></section></main>`;
+    <button class="btn gris" data-v="aide">Aide et visite guidée</button><section class="card"><h2>Mise à jour</h2><p class="info" id="maj" role="status">${window.APPLI_DATE ? 'Version du ' + window.APPLI_DATE + '.' : ''} L’appli se met aussi à jour toute seule.</p><button class="btn gris" data-a="maj">Mettre à jour l’appli</button></section><section class="card"><h2>Mes données</h2><p class="info">Tes progrès restent sur cet appareil. Si tu effaces les données du navigateur, ils disparaissent.</p></section></main>`;
+  /* Cherche une nouvelle version. Quand elle est prête, demarre.js recharge la page ; on le fait ici aussi, au cas où. */
+  A.maj = async () => {
+    const dit = x => { const p = $('#maj'); if (p) p.textContent = x; }, b = $('[data-a=maj]'), fin = x => { dit(x); if (b) b.disabled = false; }; if (b?.disabled) return; if (b) b.disabled = true; dit('Je cherche une nouvelle version…');
+    try {
+      if (!navigator.onLine) return fin('Pas d’Internet. Connecte-toi, puis réessaie.');
+      const r = await navigator.serviceWorker?.getRegistration(); if (!r) return location.reload();
+      await r.update(); const w = r.installing || r.waiting; if (!w) return fin('C’est bon, tu as déjà la dernière version.');
+      dit('Nouvelle version trouvée. Installation en cours…');
+      const ok = await new Promise(f => { const t = setTimeout(() => f(0), 60000), e = () => { if (w.state === 'activated') { clearTimeout(t); f(1); } if (w.state === 'redundant') { clearTimeout(t); f(0); } }; w.addEventListener('statechange', e); e(); });
+      if (ok) location.reload(); else fin('L’installation n’a pas marché. Réessaie dans quelques minutes.');
+    } catch { fin('Je n’arrive pas à chercher la mise à jour. Vérifie Internet, puis réessaie.'); }
+  };
   A.colle = () => { const t = $('#colle').value, M = simple(matiere, t); colle = t; erreur = ''; if (!M.length) return dessine(); brouillon = { k: matiere, s: semDefaut(), t: 'Liste du ' + new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }), note: '', mots: M }; colle = ''; dessine(); scrollTo(0, 0); };
   document.addEventListener('change', e => { if (e.target.id === 'micro') { S.micro = e.target.checked; sansMicro = !S.micro; local(); } });
   addEventListener('hashchange', recoit); speechSynthesis?.addEventListener?.('voiceschanged', () => { if (vue === 'listes' && !ses && !J && !brouillon && !document.activeElement?.matches('textarea,select')) dessine(); });

@@ -178,7 +178,7 @@ A.caresse = () => { if (!$('.masc.joue')) filme('calin'); };
 const bouge = () => { actif = Date.now(); if (dort) { dort = false; if ($('.masc .f-endort')) filme('reveil'); } };
 for (const e of ['pointerdown', 'keydown', 'scroll']) addEventListener(e, bouge, { passive: true, capture: true });
 setInterval(() => { const b = $('.masc'); if (!b || document.hidden || dort) return; const t = Date.now() - actif; if (t > 40000) { dort = true; filme('endort'); } else if (b.dataset.m === 'assise' && !b.classList.contains('joue') && Math.random() < .4) filme('clin'); }, 6000);
-const apresAvant = apresDessin; apresDessin = () => { apresAvant(); voitTrou(); barreVoix(); dort = false; const b = $('.masc[data-m=bravo]'); if (b && ses) setTimeout(() => b.isConnected && filme('calin'), 500); };
+const apresAvant = apresDessin; apresDessin = () => { apresAvant(); voitTrou(); barreVoix(); centre9(); dort = false; const b = $('.masc[data-m=bravo]'); if (b && ses) setTimeout(() => b.isConnected && filme('calin'), 500); };
 const lireAvant = A.lire; A.lire = () => J?.g === 'dessin' ? dire(J.w[0], 'en') : lireAvant();
 A.encore = (av => () => { const s = ses; if (s.k !== 'co') return av(); ({ m: () => A.quizm({ k: s.re[1] }), c: () => A.quizc({ id: s.re[1] }), x: () => A.exosc({ id: s.re[1] }), f: () => A.cartesc({ id: s.re[1] }) })[s.re[0]](); })(A.encore);
 document.addEventListener('change', e => { const t = e.target, c = t.dataset.c; if (c && t.type === 'checkbox') { cocheCh(c, t.checked); garde(); dessine(); $('#' + CSS.escape('v-' + c))?.focus(); } if (cf && t.id === 'cd') cf.d = t.value; if (cf && t.id === 'cm') { cf.m = t.value; cf.ch = ''; dessine(); $('#cm').focus(); } if (cf && t.id === 'cc') cf.ch = t.value; });

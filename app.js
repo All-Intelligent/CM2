@@ -11,11 +11,13 @@ let S = { listes: {}, prog: {}, niv: {}, jours: {}, voix: 'auto', lent: false, m
 try { Object.assign(S, JSON.parse(localStorage.getItem(CLE) || '{}')); } catch {}
 const local = () => { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch {} };
 let db = null, pret = false, minuteur;
-const suivi = () => ({ prog: S.prog, niv: S.niv, jours: S.jours, masq: S.masq, ctrl: S.ctrl, non: S.non, college: S.college });
+const suivi = () => ({ prog: S.prog, niv: S.niv, jours: S.jours, masq: S.masq, ctrl: S.ctrl, non: S.non, college: S.college, rad: S.rad || {}, rj: S.rj || {} });
 const fusion = d => { /* on garde pour chaque mot la version la plus travaillée */
   for (const [k, v] of Object.entries(d.prog || {})) if (!S.prog[k] || S.prog[k].n < v.n) S.prog[k] = { ...v };
   for (const [k, v] of Object.entries(d.niv || {})) if (!S.niv[k] || (S.niv[k].n || 0) < (v.n || 0)) S.niv[k] = { ...v };
   for (const [k, v] of Object.entries(d.jours || {})) if ((S.jours[k] || 0) < v) S.jours[k] = v;
+  for (const [k, v] of Object.entries(d.rad || {})) if (!((S.rad ||= {})[k]?.n >= v.n)) S.rad[k] = JSON.parse(JSON.stringify(v));
+  for (const [m, D] of Object.entries(d.rj || {})) for (const [k, v] of Object.entries(D)) { const x = (S.rj ||= {})[m] ||= {}; if (!(x[k]?.[1] >= v[1])) x[k] = [...v]; }
   Object.assign(S.masq, d.masq || {}); S.college = { ...(d.college || {}), ...S.college };
   for (const c of ['ctrl', 'non']) for (const [k, v] of Object.entries(d[c] || {})) if (!S[c][k] || S[c][k].maj < v.maj) S[c][k] = { ...v };
 };
@@ -41,7 +43,7 @@ const trouve = id => /^rev-(en|di)$/.test(id) ? listeRev(id.slice(4)) : listes()
 const cle = (k, m) => k + ':' + m.toLowerCase();
 const P = (k, m) => S.prog[cle(k, m)] || { b: 0, n: 0 };
 const du = (k, w) => { const p = P(k, w.m); return !p.n || p.d <= jour(); };
-const note = (k, m, ok, part) => { const p = { ...P(k, m) }; p.n++; p.b = ok ? (part ? p.b : Math.min(5, p.b + 1)) : Math.max(0, p.b - 2); p.d = plus(DELAI[p.b]); S.prog[cle(k, m)] = p; };
+const note = (k, m, ok, part) => { trace9(k === 'q' ? m.split(':')[0] : k, ok); const p = { ...P(k, m) }; p.n++; p.b = ok ? (part ? p.b : Math.min(5, p.b + 1)) : Math.max(0, p.b - 2); p.d = plus(DELAI[p.b]); S.prog[cle(k, m)] = p; };
 const compteJour = () => { S.jours[jour()] = (S.jours[jour()] || 0) + 1; };
 
 /* ---------- Voix ---------- */
@@ -114,7 +116,7 @@ function repond(v) {
   if (q.ty === 'exo') ok = egal(v, q.r); else if (q.ty === 'maths') { ok = q.opts ? v === q.r : v.replace(/[\s\u202f]/g, '').replace(/^0+(?=\d)/, '').replace(/(,\d*?)0+$/, '$1').replace(/,$/, '') === q.r.replace(/\u202f/g, ''); }
   else ok = q.opts || q.ty === 'cours' ? v === q.r : juste(ses.k, v, q.w.m);
   q.fini = 1; q.ok = ok; q.rep = v; compteJour();
-  if (q.ty === 'maths') { const n = { l: 1, s: 0, n: 0, ...S.niv[q.k] }; n.n++; n.s = ok ? Math.max(1, n.s + 1) : Math.min(-1, n.s - 1); if (n.s >= 2 && n.l < 3) { n.l++; n.s = 0; } if (n.s <= -2) { n.l = Math.max(1, n.l - 1); n.s = 0; } S.niv[q.k] = n; ses.res.push(ok); }
+  if (q.ty === 'maths') { const n = { l: 1, s: 0, n: 0, ...S.niv[q.k] }; n.n++; n.s = ok ? Math.max(1, n.s + 1) : Math.min(-1, n.s - 1); if (n.s >= 2 && n.l < 3) { n.l++; n.s = 0; } if (n.s <= -2) { n.l = Math.max(1, n.l - 1); n.s = 0; } S.niv[q.k] = n; ses.res.push(ok); trace9('t:' + q.k, ok); }
   else if (q.ty === 'cours' || q.ty === 'exo') { if (!q.bis) { ses.res.push(ok); note('q', q.cle, ok); if (!ok && !ses.college) ses.q.splice(Math.min(ses.q.length, ses.i + 3), 0, { ...q, fini: 0, rep: '', opts: q.opts && mel(q.opts), bis: 1 }); } }
   else if (!q.bis) { ses.res.push(ok); if (q.ty !== 'photo') note(ses.k, q.w.m, ok, q.aide);
     if (!ok) ses.q.splice(Math.min(ses.q.length, ses.i + 3), 0, { ty: q.ty, w: q.w, opts: q.opts && mel(q.opts), r: q.r, tr: q.tr, n: q.n, bis: 1 }); }
@@ -230,7 +232,7 @@ function fin() {
   const n = ses.res.length, ok = ses.res.filter(Boolean).length, sc = n > 0, b = sc && ok / n >= .8, rate = [...new Set(ses.q.filter(q => q.w && q.fini && !q.ok && !q.bis).map(q => q.w.m))];
   return hero(ses.cl || ses.k, !sc ? 'C’est vu !' : b ? `Belle série${MOI.p ? ', ' + h(MOI.p) : ''} !` : 'Série finie', sc ? `${ok} bonne${ok > 1 ? 's' : ''} réponse${ok > 1 ? 's' : ''} sur ${n}` : 'Tu peux maintenant t’entraîner.', b || !sc ? 'bravo' : 'ecrit') + `<main class="${ses.cl || ses.k}">${rate.length ? `<section class="card"><h2>À revoir</h2>${rate.map(m => `<p class="mot" style="font-size:22px">${h(m)}</p>`).join('')}</section>` : ''}<button class="btn" data-a="encore">${ses.mode === 'decouvre' ? 'M’entraîner' : 'Encore une série'}</button><button class="btn gris" data-a="stop">Terminer</button></main>`;
 }
-const IC = { cours: 'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4', accueil: 'M4 11l8-7 8 7v9H4z', matieres: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11', anglais: 'M4 5h16v11H11l-5 4v-4H4z', jeux: 'M9 4a2 2 0 0 1 4 0v2h5v5h-2a2 2 0 0 0 0 4h2v5H6v-5H4a2 2 0 0 1 0-4h2V6h3z', listes: 'M8 6h12M8 12h12M8 18h12M4 6h0M4 12h0M4 18h0' }, NV = { accueil: 'Accueil', matieres: 'Matières', cours: 'Perso', jeux: 'Jeux', listes: 'Parents' };
+const IC = { cours: 'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4', accueil: 'M4 11l8-7 8 7v9H4z', matieres: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11', anglais: 'M4 5h16v11H11l-5 4v-4H4z', jeux: 'M9 4a2 2 0 0 1 4 0v2h5v5h-2a2 2 0 0 0 0 4h2v5H6v-5H4a2 2 0 0 1 0-4h2V6h3z', progres: 'M4 20V11h4v9zM10 20V4h4v16zM16 20v-6h4v6z', listes: 'M8 6h12M8 12h12M8 18h12M4 6h0M4 12h0M4 18h0' }, NV = { accueil: 'Accueil', matieres: 'Matières', cours: 'Perso', jeux: 'Jeux', progres: 'Progrès', listes: 'Parents' };
 const ONGLET = { anglais: 'cours', dictee: 'cours', coursplus: 'cours', envoi: 'listes', recu: 'accueil', methodes: 'matieres', methode: 'matieres', videos: 'matieres', moi: 'accueil', aide: 'accueil', tuto: 'accueil', matiere: 'matieres', chapitre: 'matieres', frise: 'matieres', controle: 'accueil' };
 function dessine() {
   if (!V.accueil) return;

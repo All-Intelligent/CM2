@@ -6,6 +6,7 @@ const TUTO = {
     ['anglais', 'Mes mots', 'Dans « Perso », apprends tes mots d’anglais et de dictée. Écoute, complète les lettres, puis écris-les dans une histoire.', 'dictee'],
     ['maths', 'Ma semaine', 'Sur l’accueil, ajoute tes prochains contrôles. L’appli compte les jours et ouvre le bon chapitre.', 'accueil'],
     ['artiste', 'Les jeux', 'Partage des poissons, colorie des pizzas, range la frise… On révise aussi en jouant.', 'jeux'],
+    ['globe', 'Mes progrès', 'Le radar montre ce que tu sais bien et ce qu’il faut revoir. Pour changer d’onglet, glisse le doigt vers la gauche ou la droite.', 'progres'],
     ['emc', 'Prêt(e) pour le collège ?', 'Quand tu te sens prêt(e), lance le grand quiz de l’accueil. Il te dit ce qui est su et ce qu’il faut revoir.'],
     ['assise', 'C’est parti !', 'Un peu chaque jour suffit : dix minutes, c’est déjà très bien. L’aide est toujours en bas de l’accueil.']
   ],
@@ -28,6 +29,8 @@ const AIDE = {
     ['Comment réviser un chapitre ?', ['Va dans « Matières » et choisis la matière, puis le chapitre.', 'Lis la fiche ou écoute-la.', 'Fais le quiz du chapitre. Les questions ratées reviennent un peu plus loin.'], 'matieres', 'Les matières'],
     ['Un chapitre n’a pas encore été vu en classe ?', ['Ouvre la matière et décoche-le.', 'Il ne sera plus dans les quiz ni dans les jeux. Tu peux le recocher quand tu veux.'], 'matieres', 'Les matières'],
     ['Comment préparer un contrôle ?', ['Sur l’accueil, touche « Ajouter un contrôle ».', 'Choisis la date, la matière et le chapitre.', 'Touche le contrôle dans « Ma semaine » pour réviser.'], 'accueil', 'L’accueil'],
+    ['Comment lire mon radar ?', ['Ouvre « Progrès ». Chaque pointe est une matière. Plus elle va loin du centre, mieux tu sais.', 'Le trait plein, c’est aujourd’hui. Les pointillés, c’est le départ.', 'Touche une matière pour voir son radar, puis « Réviser » à côté d’un point.', 'Il faut au moins 3 réponses pour placer un point. Les jeux ne comptent pas.'], 'progres', 'Mes progrès'],
+    ['Comment changer d’onglet sans toucher la barre ?', ['Glisse le doigt vers la gauche pour l’onglet suivant, vers la droite pour le précédent.', 'Pendant un quiz, un exercice ou un jeu, c’est désactivé. Tu ne perds pas ta partie.']],
     ['Je ne sais pas faire une division, une dictée…', ['Dans « Matières », ouvre « Méthodes ». Chaque fiche montre les étapes.', 'Pour la division, essaie aussi le jeu « Division posée ».'], 'methodes', 'Les méthodes'],
     ['Comment mettre mon prénom ?', ['En bas de l’accueil, touche « Mettre mon prénom ».', 'Il reste sur cet appareil. Tu peux le changer ou l’effacer.'], 'moi', 'Mon prénom']
   ],
@@ -48,7 +51,7 @@ const AIDE = {
     ['Créer un quiz à partir d’une leçon ou d’un devoir', ['Dans « Perso », touchez « Créer un outil de révision ».', 'Choisissez la matière, puis « Une leçon » ou « Un devoir ».', 'Cochez ce que vous voulez : QCM, cartes, texte à trous, exercices.', 'Ajoutez les photos, sans nom ni visage, et relisez le résultat.'], 'cours', 'Créer un outil'],
     ['Envoyer à l’élève', ['Dans « Parents », touchez « Envoyer des cours et des mots ».', 'Cochez ce que vous envoyez, préparez le lien, puis copiez-le.', 'Envoyez-le par message sur l’appareil de l’élève, qui touche « Ajouter ».', 'Après une modification, renvoyez la liste : elle remplace l’ancienne.'], 'listes', 'Envoyer'],
     ['Installer l’appli de l’élève', ['Sur son appareil, ouvrez all-intelligent.github.io/CM2 dans Chrome, ou dans Safari sur iPhone et iPad.', 'Dans le menu du navigateur, choisissez « Ajouter à l’écran d’accueil » ou « Installer ».']],
-    ['Voir les progrès de l’élève', ['Ses progrès restent sur son appareil. Ils ne remontent pas ici.', 'Regardez avec lui les barres de chaque matière et le bilan « Prêt(e) pour le collège ».']],
+    ['Voir les progrès de l’élève', ['Ses progrès restent sur son appareil. Ils ne remontent pas ici.', 'Regardez avec lui le radar de l’onglet « Progrès » et le bilan « Prêt(e) pour le collège ».']],
     ['Claude ne répond pas', ['Attendez quelques minutes : votre compte a peut-être atteint sa limite.', 'Essayez une photo plus nette, une page à la fois.', 'Vous pouvez toujours écrire les mots à la main.']],
     ['Quelles données sont envoyées ?', ['Les photos et les textes que vous ajoutez sont lus par Claude, avec votre compte. L’appli ne garde pas les photos.', 'Le lien envoyé à l’élève contient les leçons et les mots : ne l’envoyez qu’à lui.', 'Le prénom de l’élève ne quitte jamais l’appareil.']]
   ]

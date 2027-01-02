@@ -1,0 +1,21 @@
+# Vérifie que la synchronisation par le serveur familial est toujours branchée, même si les fichiers ont été reconstruits ailleurs.
+name: Contrôle
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  branchements:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          ko=0; v(){ grep -q -- "$2" "$1" || { echo "::error file=$1::$3"; ko=1; }; }
+          v index.html 'src="serveur.js"' "La balise de serveur.js manque : les progrès ne se synchronisent plus."
+          v index.html 'connect-src .self. https://piano.all-intelligent.workers.dev' "connect-src ne permet plus de joindre le serveur familial."
+          v sw.js '"serveur.js"' "serveur.js manque dans la réserve hors ligne."
+          for f in *.js; do node --check "$f" || ko=1; done
+          exit $ko

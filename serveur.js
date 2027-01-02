@@ -59,7 +59,7 @@ const reunitCles = (a, b, mieux) => { const r = { ...a }; for (const [k, v] of O
 const texteStable = x => JSON.stringify(x, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(c => [c, v[c]])) : v);
 
 /* ---------- Propre à cette appli ---------- */
-/* Ce qui part : résultats par question et par mot, niveaux, jours travaillés, chapitres pas encore vus, bilans. Un mot est remplacé par une empreinte.
+/* Ce qui part : résultats par question et par mot, erreurs à revoir, évaluations, niveaux, jours travaillés, chapitres pas encore vus, bilans. Un mot est remplacé par une empreinte.
    Ce qui ne part jamais : prénom, listes de mots, cours et devoirs reçus, contrôles, réglages. */
 if (ENFANT) {
   const empreinte = s => { let a = 7, b = 11; for (const c of s) { const x = c.codePointAt(0); a = Math.imul(a ^ x, 2654435761); a ^= a >>> 15; b = Math.imul(b ^ x, 1597334677); b ^= b >>> 13; } return '~' + (a >>> 0).toString(36) + (b >>> 0).toString(36); };
@@ -68,26 +68,29 @@ if (ENFANT) {
   const chOk = id => /^[a-z0-9-]{1,40}$/.test(id), perso = id => !!CH[id]?.perso || !!S.cours[id];
   /* Ce qui arrive du serveur est relu champ par champ, comme un lien reçu. */
   const propre = D => ({
-    prog: tri(D.prog, (k, v) => /^(en|di):~[a-z0-9]{2,16}$|^q:[a-z0-9-]{1,40}:x?\d{1,3}$/.test(k) && num(v?.n, 1, 1e6) && num(v.b, 0, 5) && jourOk(v.d), v => ({ b: v.b, n: v.n, d: v.d })),
+    prog: tri(D.prog, (k, v) => /^(en|di):~[a-z0-9]{2,16}$|^q:[a-z0-9-]{1,40}:[mx]?\d{1,3}$/.test(k) && num(v?.n, 1, 1e6) && num(v.b, 0, 5) && jourOk(v.d), v => ({ b: v.b, n: v.n, d: v.d })),
     niv: tri(D.niv, (k, v) => chOk(k) && [1, 2, 3].includes(v?.l), v => ({ l: v.l, n: num(v.n, 0, 1e6) ? v.n : 0, s: num(v.s, -2, 2) ? v.s : 0 })),
     jours: tri(D.jours, (k, v) => jourOk(k) && num(v, 1, 1e5), v => v),
     non: tri(D.non, (k, v) => chOk(k) && num(v?.maj, 1, 9e15), v => ({ v: v.v ? 1 : 0, maj: v.maj })),
     college: tri(D.college, jourOk, v => tri(v, (m, x) => Object.hasOwn(MAT, m) && paire(x), x => [...x])),
     rad: tri(D.rad, (k, v) => /^((t|p):)?[a-z0-9-]{1,40}$/.test(k) && num(v?.n, 0, 1e6) && suite(v.f) && v.f.length <= 5 && suite(v.l), v => ({ n: v.n, f: [...v.f], l: [...v.l] })),
+    err: tri(D.err, (k, v) => /^[a-z0-9-]{1,40}:[mx]?\d{1,3}$/.test(k) && [0, 1, 2].includes(v?.k) && num(v.maj, 1, 9e15), v => ({ k: v.k, maj: v.maj })),
+    diag: tri(D.diag, (m, v) => Object.hasOwn(MAT, m) && jourOk(v?.d) && num(v.maj, 1, 9e15) && num(v.ok, 0, 99) && num(v.n, 1, 99) && Array.isArray(v.f) && v.f.length < 99 && v.f.every(x => Object.hasOwn(CH, x) && !perso(x)), v => ({ d: v.d, maj: v.maj, ok: v.ok, n: v.n, f: [...v.f] })),
     rj: tri(D.rj, k => Object.hasOwn(MAT, k), v => tri(v, (k, x) => jourOk(k) && paire(x), x => [...x]))
   });
   const secret = k => { const i = k.indexOf(':'), t = k.slice(0, i); return t === 'en' || t === 'di' ? t + ':' + empreinte(k.slice(i + 1)) : k; };
-  const ici = () => propre({ prog: Object.fromEntries(Object.entries(S.prog).filter(([k]) => !k.startsWith('q:') || !perso(k.split(':')[1])).map(([k, v]) => [secret(k), v])), niv: S.niv, jours: S.jours, non: Object.fromEntries(Object.entries(S.non).filter(([k]) => !perso(k))), college: S.college, rad: Object.fromEntries(Object.entries(S.rad || {}).filter(([k]) => !perso(k))), rj: S.rj || {} });
+  const ici = () => propre({ prog: Object.fromEntries(Object.entries(S.prog).filter(([k]) => !k.startsWith('q:') || !perso(k.split(':')[1])).map(([k, v]) => [secret(k), v])), niv: S.niv, jours: S.jours, non: Object.fromEntries(Object.entries(S.non).filter(([k]) => !perso(k))), college: S.college, rad: Object.fromEntries(Object.entries(S.rad || {}).filter(([k]) => !perso(k))), err: Object.fromEntries(Object.entries(S.err || {}).filter(([k]) => !perso(k.split(':')[0]))), diag: S.diag || {}, rj: S.rj || {} });
   const plusDe = (a, b) => b.n > a.n || b.n === a.n && texteStable(b) > texteStable(a);
+  const dernier = (a, b) => b.maj > a.maj || b.maj === a.maj && texteStable(b) > texteStable(a);
   const reunitJours = (a, b) => reunitCles(a, b, (x, y) => y[1] > x[1] || y[1] === x[1] && y[0] > x[0]), derniers = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a < b ? 1 : -1).slice(0, 60));
-  const ensemble = (a, b) => ({ prog: reunitCles(a.prog, b.prog, plusDe), niv: reunitCles(a.niv, b.niv, plusDe), jours: reunitCles(a.jours, b.jours, (x, y) => y > x), non: reunitCles(a.non, b.non, (x, y) => y.maj > x.maj), college: reunitCles(a.college, b.college, (x, y) => texteStable(y) > texteStable(x)), rad: reunitCles(a.rad, b.rad, plusDe), rj: Object.fromEntries([...new Set([...Object.keys(a.rj), ...Object.keys(b.rj)])].map(m => [m, derniers(reunitJours(a.rj[m] || {}, b.rj[m]))])) });
+  const ensemble = (a, b) => ({ prog: reunitCles(a.prog, b.prog, plusDe), niv: reunitCles(a.niv, b.niv, plusDe), jours: reunitCles(a.jours, b.jours, (x, y) => y > x), non: reunitCles(a.non, b.non, (x, y) => y.maj > x.maj), college: reunitCles(a.college, b.college, (x, y) => texteStable(y) > texteStable(x)), rad: reunitCles(a.rad, b.rad, plusDe), err: reunitCles(a.err, b.err, dernier), diag: reunitCles(a.diag, b.diag, dernier), rj: Object.fromEntries([...new Set([...Object.keys(a.rj), ...Object.keys(b.rj)])].map(m => [m, derniers(reunitJours(a.rj[m] || {}, b.rj[m]))])) });
   const SY = relieur({
     appli: 'cm2', cle: 'objectif-cm2-serveur',
     fusion: D => texteStable(D ? ensemble(propre(D), ici()) : ici()),
     pose(D) {
       const r = ensemble(ici(), propre(D)), mots = {}; for (const l of listes()) for (const w of l.mots) { const k = cle(l.k, w.m); mots[secret(k)] = k; } for (const k of Object.keys(S.prog)) mots[secret(k)] = k;
       for (const [k, v] of Object.entries(r.prog)) { const x = k.startsWith('q:') ? k : mots[k]; if (x) S.prog[x] = { ...v }; } /* un mot inconnu ici attend sur le serveur */
-      for (const c of ['niv', 'non', 'rad']) S[c] = { ...S[c], ...r[c] }; S.jours = r.jours; S.college = r.college; S.rj = r.rj; local();
+      for (const c of ['niv', 'non', 'rad', 'err', 'diag']) S[c] = { ...S[c], ...r[c] }; S.jours = r.jours; S.college = r.college; S.rj = r.rj; local();
     },
     reponses: () => Object.values(S.rad || {}).reduce((a, r) => a + (r.n || 0), 0),
     occupe: () => !!(ses || J || brouillon || recu) || !!document.activeElement?.matches('textarea,select,input'),

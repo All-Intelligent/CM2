@@ -11,13 +11,16 @@ let S = { listes: {}, prog: {}, niv: {}, jours: {}, voix: 'auto', lent: false, m
 try { Object.assign(S, JSON.parse(localStorage.getItem(CLE) || '{}')); } catch {}
 const local = () => { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch {} };
 let db = null, pret = false, minuteur;
-const suivi = () => ({ prog: S.prog, niv: S.niv, jours: S.jours, masq: S.masq, ctrl: S.ctrl, non: S.non, college: S.college, rad: S.rad || {}, rj: S.rj || {} });
+const suivi = () => ({ prog: S.prog, niv: S.niv, jours: S.jours, masq: S.masq, ctrl: S.ctrl, non: S.non, college: S.college, rad: S.rad || {}, rj: S.rj || {}, err: S.err || {}, diag: S.diag || {}, plan: S.plan || null });
 const fusion = d => { /* on garde pour chaque mot la version la plus travaillée */
   for (const [k, v] of Object.entries(d.prog || {})) if (!S.prog[k] || S.prog[k].n < v.n) S.prog[k] = { ...v };
   for (const [k, v] of Object.entries(d.niv || {})) if (!S.niv[k] || (S.niv[k].n || 0) < (v.n || 0)) S.niv[k] = { ...v };
   for (const [k, v] of Object.entries(d.jours || {})) if ((S.jours[k] || 0) < v) S.jours[k] = v;
   for (const [k, v] of Object.entries(d.rad || {})) if (!((S.rad ||= {})[k]?.n >= v.n)) S.rad[k] = JSON.parse(JSON.stringify(v));
   for (const [m, D] of Object.entries(d.rj || {})) for (const [k, v] of Object.entries(D)) { const x = (S.rj ||= {})[m] ||= {}; if (!(x[k]?.[1] >= v[1])) x[k] = [...v]; }
+  for (const [k, v] of Object.entries(d.err || {})) if (!((S.err ||= {})[k]?.maj >= v.maj)) S.err[k] = { ...v };
+  for (const [k, v] of Object.entries(d.diag || {})) if (!((S.diag ||= {})[k]?.maj >= v.maj)) S.diag[k] = JSON.parse(JSON.stringify(v));
+  if (d.plan && !(S.plan?.maj >= d.plan.maj)) S.plan = JSON.parse(JSON.stringify(d.plan));
   Object.assign(S.masq, d.masq || {}); S.college = { ...(d.college || {}), ...S.college };
   for (const c of ['ctrl', 'non']) for (const [k, v] of Object.entries(d[c] || {})) if (!S[c][k] || S[c][k].maj < v.maj) S[c][k] = { ...v };
 };
@@ -74,6 +77,7 @@ const ecarts = (a, b) => { /* souligne dans b les lettres manquées dans a */
   let i = 0, o = ''; B.forEach((c, j) => { while (i < A.length && A[i] !== c.toLowerCase() && T[i + 1][j] >= T[i][j + 1] && T[i + 1][j] === T[i][j]) i++; if (i < A.length && A[i] === c.toLowerCase()) { o += h(c); i++; } else o += `<u>${h(c)}</u>`; }); return o; };
 
 /* ---------- Séries ---------- */
+const QCH = ['maths', 'cours', 'exo', 'multi'], exam = () => ses.college || ses.diag; /* questions sans mot ; bilans sans répétition ni indice */
 let arg = '', J = null, vue = 'accueil', ses = null, brouillon = null, occupe = '', erreur = '';
 /* La définition ne doit pas contenir la traduction du mot à trouver. */
 const defOk = w => !!(w.df || w.de) && !net(w.tr || '').toLowerCase().split(/[^\p{L}]+/u).some(x => x.length > 3 && net(w.df || '').toLowerCase().split(/[^\p{L}]+/u).includes(x));
@@ -105,7 +109,7 @@ const lanceMaths = t => { ses = { k: 'ma', ...(Object.hasOwn(THEMES_FR, t) && { 
 const Q = () => ses.q[ses.i];
 function lire(lent) {
   const q = Q(); if (!q) return; const w = q.w;
-  if (['maths', 'cours', 'exo'].includes(q.ty)) return dire((q.t + (q.opts && q.ty === 'cours' ? ' ' + q.opts.join(' ? ') + ' ?' : '')).replace(/×/g, 'fois').replace(/÷/g, 'divisé par').replace(/−/g, 'moins').replace(/= \?/g, 'égale combien de').replace(/€/g, 'euros').replace(/\bcm\b/g, 'centimètres').replace(/\bcL\b/g, 'centilitres').replace(/\bkm\b/g, 'kilomètres').replace(/(\d) m\b/g, '$1 mètres').replace(/de m\b/g, 'de mètres').replace(/\u202f/g, ''), 'fr', lent);
+  if (QCH.includes(q.ty)) return dire((q.t.replace(/= \?$/, q.ty === 'maths' ? '= ?' : 'égale combien ?') + (q.cx || q.opts && q.ty === 'cours' ? ' ' + (q.cx || q.opts).join(' ? ') + ' ?' : '')).replace(/×/g, 'fois').replace(/÷/g, 'divisé par').replace(/−/g, 'moins').replace(/= \?/g, 'égale combien de').replace(/€/g, 'euros').replace(/\bcm\b/g, 'centimètres').replace(/\bcL\b/g, 'centilitres').replace(/\bkm\b/g, 'kilomètres').replace(/(\d) m\b/g, '$1 mètres').replace(/de m\b/g, 'de mètres').replace(/\u202f/g, ''), 'fr', lent);
   if (q.ty === 'lettres' || q.ty === 'texte') return dire(w.m, ses.k === 'en' ? 'en' : 'fr', lent);
   if (ses.k === 'di') return dire(lent ? w.m : w.ph ? `${w.m}. ${w.ph} ${w.m}.` : w.m, 'fr', lent);
   if ((q.ty === 'ecrit' || (q.ty === 'texte' && ses.k === 'en')) && !q.fini) return; /* ne pas donner la réponse */
@@ -113,19 +117,19 @@ function lire(lent) {
 }
 function repond(v) {
   const q = Q(); if (q.fini) return; let ok;
-  if (q.ty === 'exo') ok = egal(v, q.r); else if (q.ty === 'maths') { ok = q.opts ? v === q.r : v.replace(/[\s\u202f]/g, '').replace(/^0+(?=\d)/, '').replace(/(,\d*?)0+$/, '$1').replace(/,$/, '') === q.r.replace(/\u202f/g, ''); }
+  if (q.ty === 'multi') ok = v === q.r; else if (q.ty === 'exo') ok = egal(v, q.r); else if (q.ty === 'maths') { ok = q.opts ? v === q.r : v.replace(/[\s\u202f]/g, '').replace(/^0+(?=\d)/, '').replace(/(,\d*?)0+$/, '$1').replace(/,$/, '') === q.r.replace(/\u202f/g, ''); }
   else ok = q.opts || q.ty === 'cours' ? v === q.r : juste(ses.k, v, q.w.m);
   q.fini = 1; q.ok = ok; q.rep = v; compteJour();
   if (q.ty === 'maths') { const n = { l: 1, s: 0, n: 0, ...S.niv[q.k] }; n.n++; n.s = ok ? Math.max(1, n.s + 1) : Math.min(-1, n.s - 1); if (n.s >= 2 && n.l < 3) { n.l++; n.s = 0; } if (n.s <= -2) { n.l = Math.max(1, n.l - 1); n.s = 0; } S.niv[q.k] = n; ses.res.push(ok); trace9('t:' + q.k, ok); }
-  else if (q.ty === 'cours' || q.ty === 'exo') { if (!q.bis) { ses.res.push(ok); note('q', q.cle, ok); if (!ok && !ses.college) ses.q.splice(Math.min(ses.q.length, ses.i + 3), 0, { ...q, fini: 0, rep: '', opts: q.opts && mel(q.opts), bis: 1 }); } }
+  else if (q.ty !== 'maths' && QCH.includes(q.ty)) { if (!q.bis) { ses.res.push(ok); note('q', q.cle, ok, q.aide); if (!ok && !exam()) ses.q.splice(Math.min(ses.q.length, ses.i + 3), 0, { ...q, fini: 0, rep: '', aide: 0, ote: null, sel: [], opts: q.opts && mel(q.opts), bis: 1 }); } }
   else if (!q.bis) { ses.res.push(ok); if (q.ty !== 'photo') note(ses.k, q.w.m, ok, q.aide);
     if (!ok) ses.q.splice(Math.min(ses.q.length, ses.i + 3), 0, { ty: q.ty, w: q.w, opts: q.opts && mel(q.opts), r: q.r, tr: q.tr, n: q.n, bis: 1 }); }
-  garde(); montre(); if (!['maths', 'cours', 'exo'].includes(q.ty) && !(q.ty === 'sens' && ok)) dire(q.w.m, ses.k === 'di' ? 'fr' : 'en');
+  retientErr(q, ok); garde(); montre(); if (!QCH.includes(q.ty) && !(q.ty === 'sens' && ok)) dire(q.w.m, ses.k === 'di' ? 'fr' : 'en');
   setTimeout(() => $('#suiv')?.scrollIntoView({ block: 'nearest' }), 30);
 }
 function suivant() {
   silence(); ses.val = ''; if (ses.k === 'ma' && ses.q.length < ses.n) ses.q.push(qMaths(ses.mode, ses.q.map(x => x.t)));
-  ses.i++; if (ses.college && !Q()) finCollege(); montre(); scrollTo(0, 0); if (!['ma', 'co'].includes(ses.k)) lire();
+  ses.i++; if (ses.college && !Q()) finCollege(); if (ses.diag && !Q()) finDiag(); montre(); scrollTo(0, 0); if (!['ma', 'co'].includes(ses.k)) lire();
 }
 function touche(c) {
   const q = Q(); if (!q || q.fini || q.opts || !['ecrit', 'ecoute', 'photo', 'maths', 'exo', 'lettres', 'texte'].includes(q.ty) || (q.ty === 'photo' && !q.cache)) return;
@@ -202,7 +206,7 @@ function serie() {
   let o = `<div class="barre ${c}"><button data-a="stop" aria-label="Arrêter">✕</button><div class="pts" role="img" aria-label="Question ${ses.i + 1} sur ${tot}">${pts}</div></div><main class="${c}">`;
   const w = q.w, champ = `<div class="zone ${q.fini ? 'fini' : ''}" aria-live="polite"><span id="val">${h(q.fini ? q.rep : ses.val)}</span>${q.u ? `<small>${q.u}</small>` : ''}</div>`;
   const bas = (k, extra = '') => q.fini ? '' : `${k}<button class="btn" id="vld" data-t="ok" ${ses.val.trim() ? '' : 'disabled'}>Valider</button>${extra}`;
-  const opts = q.opts ? `<div class="opts">${q.opts.map((x, i) => `<button class="opt ${q.fini ? (x === q.r ? 'ok' : x === q.rep ? 'ko' : '') : ''}" data-a="opt" data-i="${i}" ${q.fini ? 'disabled' : ''}>${h(x)}</button>`).join('')}</div>` : '';
+  const opts = q.opts ? `<div class="opts">${q.opts.map((x, i) => `<button class="opt ${q.fini ? (x === q.r ? 'ok' : x === q.rep ? 'ko' : '') : ''}" data-a="opt" data-i="${i}" ${q.fini || q.ote === i ? 'disabled' : ''}>${h(x)}</button>`).join('')}</div>` : '';
   const aide = ses.val || q.aide ? '' : '<button class="lien" data-a="aide">Un indice : la première lettre</button>';
   const deux = `<div class="sons">${son()}<button class="btn gris" data-a="lent">Plus lentement</button></div>`;
   if (q.ty === 'maths') o += `<div class="row"><p class="q g ${q.t.length > 24 ? 'long' : 'calc'}">${h(q.t)}</p>${q.t.length > 24 ? son(1) : ''}</div>` + (opts || champ + bas(pave));
@@ -218,22 +222,23 @@ function serie() {
   if (q.ty === 'cahier') o += `<p class="q">Mot ${ses.i + 1} sur ${tot}</p><p class="info" style="text-align:center">Écris-le sur ton cahier.</p>${deux}<button class="btn" data-a="suiv">${ses.i + 1 < tot ? 'Mot suivant' : 'Corriger'}</button>`;
   if (q.ty === 'dire') o += `<section class="card fiche"><p class="mot">${h(w.m)}</p><p>${h(w.tr)}</p>${son()}${consigne('Écoute, puis répète.', 'Listen and repeat.')}</section>${q.entendu ? `<p class="av" role="status">${h(q.entendu)}</p>` : ''}${q.fini ? '' : `<button class="btn" data-a="micro">${q.ecoute ? 'Je t’écoute…' : 'Je parle'}</button><button class="lien" data-a="suiv">Passer</button>`}`;
   if (SERIE2[q.ty]) o += SERIE2[q.ty](q);
+  if (!q.fini) o += indiceHtml(q);
   if (q.fini && q.ty !== 'carte') {
     o += `<section class="ret ${q.ok ? '' : 'ko'}" role="status"><b class="v">${q.ok ? pris(['Bravo !', 'C’est juste !', 'Exact !']) : 'Pas tout à fait.'}</b>`;
-    if (['maths', 'cours', 'exo'].includes(q.ty)) o += (q.ok && (q.ty !== 'exo' || net(q.rep) === net(q.r)) ? '' : `<span>La réponse est <b>${h(q.r)}${q.u ? ' ' + q.u : ''}</b>.</span>`) + `<span>${h(q.ex)}</span>` + (q.ty === 'cours' ? imageQ(q) : '') + (q.ty !== 'maths' && !q.ok && !q.bis && !ses.college ? '<span class="info">Cette question reviendra un peu plus loin.</span>' : '');
+    if (QCH.includes(q.ty)) o += (q.ok && (q.ty !== 'exo' || net(q.rep) === net(q.r)) ? '' : `<span>${q.ty === 'multi' ? 'Les bonnes réponses' : 'La réponse est'} <b>${q.ty === 'multi' ? ': ' + h(q.b.join(', ')) : h(q.r)}${q.u ? ' ' + q.u : ''}</b>.</span>`) + `<span>${h(q.ex)}</span>` + (q.ty === 'cours' ? imageQ(q) : '') + rappelHtml(q) + (q.ty !== 'maths' && !q.ok && !q.bis && !exam() ? '<span class="info">Cette question reviendra un peu plus loin.</span>' : '');
     else o += (q.ok || q.opts || q.ty === 'dire' ? `<span><b>${h(w.m)}</b>${w.tr ? ' : ' + h(w.tr) : ''}</span>` : `<span class="mot">${ecarts(q.rep, w.m)}</span><span class="info">Les lettres soulignées sont à retenir.</span>`) + (w.ph ? `<span>${h(w.ph)}</span>` : w.ex ? `<span>${h(w.ex)}</span>` : '') + (!q.ok && !q.bis ? '<span class="info">Ce mot reviendra un peu plus loin.</span>' : '');
     o += `</section><button class="btn" id="suiv" data-a="suiv">${ses.i + 1 < tot ? 'Suivant' : 'Voir le bilan'}</button>`;
   }
   return o + AV + '</main>';
 }
 function fin() {
-  if (ses.college) return bilanCollege(ses.bilan);
+  if (ses.college) return bilanCollege(ses.bilan); if (ses.diag) return bilanDiag();
   if (ses.mode === 'cahier' && !ses.corr) return `<div class="barre di"><button data-a="stop" aria-label="Arrêter">✕</button><h2>Je corrige</h2></div><main class="di"><p>Compare avec ton cahier. Coche les mots que tu as bien écrits.</p><section class="card">${ses.q.map((q, i) => `<label class="chk"><input type="checkbox" id="ck${i}"> ${h(q.w.m)}</label>`).join('')}</section><button class="btn" data-a="corrige">C’est corrigé</button></main>`;
   const n = ses.res.length, ok = ses.res.filter(Boolean).length, sc = n > 0, b = sc && ok / n >= .8, rate = [...new Set(ses.q.filter(q => q.w && q.fini && !q.ok && !q.bis).map(q => q.w.m))];
   return hero(ses.cl || ses.k, !sc ? 'C’est vu !' : b ? `Belle série${MOI.p ? ', ' + h(MOI.p) : ''} !` : 'Série finie', sc ? `${ok} bonne${ok > 1 ? 's' : ''} réponse${ok > 1 ? 's' : ''} sur ${n}` : 'Tu peux maintenant t’entraîner.', b || !sc ? 'bravo' : 'ecrit') + `<main class="${ses.cl || ses.k}">${rate.length ? `<section class="card"><h2>À revoir</h2>${rate.map(m => `<p class="mot" style="font-size:22px">${h(m)}</p>`).join('')}</section>` : ''}<button class="btn" data-a="encore">${ses.mode === 'decouvre' ? 'M’entraîner' : 'Encore une série'}</button><button class="btn gris" data-a="stop">Terminer</button></main>`;
 }
 const IC = { cours: 'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4', accueil: 'M4 11l8-7 8 7v9H4z', matieres: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11', anglais: 'M4 5h16v11H11l-5 4v-4H4z', jeux: 'M9 4a2 2 0 0 1 4 0v2h5v5h-2a2 2 0 0 0 0 4h2v5H6v-5H4a2 2 0 0 1 0-4h2V6h3z', progres: 'M4 20V11h4v9zM10 20V4h4v16zM16 20v-6h4v6z', listes: 'M8 6h12M8 12h12M8 18h12M4 6h0M4 12h0M4 18h0' }, NV = { accueil: 'Accueil', matieres: 'Matières', cours: 'Perso', jeux: 'Jeux', progres: 'Progrès', listes: 'Parents' };
-const ONGLET = { anglais: 'cours', dictee: 'cours', coursplus: 'cours', envoi: 'listes', recu: 'accueil', methodes: 'matieres', methode: 'matieres', videos: 'matieres', moi: 'accueil', aide: 'accueil', tuto: 'accueil', matiere: 'matieres', chapitre: 'matieres', frise: 'matieres', controle: 'accueil' };
+const ONGLET = { anglais: 'cours', dictee: 'cours', coursplus: 'cours', envoi: 'listes', recu: 'accueil', methodes: 'matieres', methode: 'matieres', videos: 'matieres', moi: 'accueil', aide: 'accueil', tuto: 'accueil', matiere: 'matieres', chapitre: 'matieres', frise: 'matieres', controle: 'accueil', erreurs: 'accueil', calendrier: 'accueil', evaluation: 'accueil', semaine: 'accueil', resumes: 'matieres' };
 function dessine() {
   if (!V.accueil) return;
   const jeu = !!ses || !!J || (vue === 'listes' && !!brouillon) || vue === 'controle' || ['moi', 'tuto', 'coursplus', 'envoi', 'recu'].includes(vue); app.className = jeu ? 'jeu' : ''; app.innerHTML = ses ? serie() : J ? jeuVue() : V[vue](arg);
